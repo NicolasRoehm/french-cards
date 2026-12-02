@@ -27,12 +27,13 @@
 
   <label class="field">
     <span>Type de code</span>
-    <select [value]="codeFormat()" (change)="codeFormat.set(text($event))">
+    <!-- [selected] par option : un [value] sur le select est appliqué avant que le @for crée les options. -->
+    <select (change)="codeFormat.set(text($event))">
       @if (!knownFormat()) {
-        <option [value]="codeFormat()">{{ codeFormat() }} (détecté)</option>
+        <option [value]="codeFormat()" selected>{{ codeFormat() }} (détecté)</option>
       }
       @for (option of formats; track option.value) {
-        <option [value]="option.value">{{ option.label }}</option>
+        <option [value]="option.value" [selected]="option.value === codeFormat()">{{ option.label }}</option>
       }
     </select>
   </label>
