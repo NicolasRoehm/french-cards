@@ -29,8 +29,15 @@
   border-radius: 10px;
   background: #fff;
 
-  ::ng-deep svg {
+  // Sélecteurs plus spécifiques que ceux du composant barcode (max-height 40vh, largeur 70vw pour les QR),
+  // sinon le QR déborde de l'aperçu.
+  ::ng-deep .barcode svg {
     max-height: 14vh;
+  }
+
+  ::ng-deep .barcode.matrix svg {
+    width: auto;
+    height: 14vh;
   }
 }
 
