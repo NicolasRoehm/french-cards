@@ -1,70 +1,86 @@
 <app-top-bar [title]="editing() ? 'Modifier la carte' : 'Nouvelle carte'" [back]="true" />
 
-<form class="page" (submit)="save($event)">
-  <div class="preview" [style.--card]="cardColor()" [style.color]="ink()">
-    <strong>{{ name() || 'Nom de l’enseigne' }}</strong>
-    @if (number()) {
-      <div class="preview-code">
-        <app-barcode [value]="number()" [format]="codeFormat()" [showText]="false" />
-      </div>
-    }
+<form class="d-flex flex-column gap-block px-related pt-block app-card-form" (submit)="save($event)">
+  <div class="app-card-form-preview">
+    <app-card-face size="lg" [name]="name()" [color]="cardColor()" [value]="number()" [format]="codeFormat()">
+      @if (number()) {
+        <div class="app-card-form-code">
+          <app-barcode [value]="number()" [format]="codeFormat()" [showText]="false" [stretch]="true" />
+        </div>
+        @if (!matrix()) {
+          <span class="app-card-form-number">{{ number() }}</span>
+        }
+      } @else {
+        <div class="app-card-form-code app-card-form-code-empty d-flex align-items-center justify-content-center gap-tight">
+          <i class="bi bi-upc" aria-hidden="true"></i>
+          Le code-barres s’affichera ici
+        </div>
+      }
+    </app-card-face>
   </div>
 
-  <label class="field">
-    <span>Enseigne</span>
-    <input type="text" placeholder="Carrefour, Decathlon…" autocomplete="off" autocapitalize="words" required
-      [value]="name()" (input)="name.set(text($event))" />
-  </label>
+  <div class="d-flex flex-column gap-related">
+    <label>
+      <span class="form-label d-block">Enseigne</span>
+      <input class="form-control" type="text" placeholder="Carrefour, Decathlon…" autocomplete="off" autocapitalize="words" required
+        [value]="name()" (input)="name.set(text($event))" />
+    </label>
 
-  <label class="field">
-    <span>Numéro de carte</span>
-    <div class="row">
-      <input type="text" inputmode="text" placeholder="Le numéro sous le code-barres" autocomplete="off" required
-        [value]="number()" (input)="number.set(text($event))" />
-      <button type="button" class="ghost" (click)="rescan()">Scanner</button>
-    </div>
-  </label>
+    <label>
+      <span class="form-label d-block">Numéro de carte</span>
+      <span class="d-flex gap-tight">
+        <input class="form-control" type="text" inputmode="text" placeholder="Le numéro sous le code-barres" autocomplete="off" required
+          [value]="number()" (input)="number.set(text($event))" />
+        <button type="button" class="btn-glass theme-neutral flex-shrink-0" (click)="rescan()">
+          <i class="bi bi-upc-scan" aria-hidden="true"></i>
+          Scanner
+        </button>
+      </span>
+    </label>
 
-  <label class="field">
-    <span>Type de code</span>
-    <!-- [selected] par option : un [value] sur le select est appliqué avant que le @for crée les options. -->
-    <select (change)="codeFormat.set(text($event))">
-      @if (!knownFormat()) {
-        <option [value]="codeFormat()" selected>{{ codeFormat() }} (détecté)</option>
-      }
-      @for (option of formats; track option.value) {
-        <option [value]="option.value" [selected]="option.value === codeFormat()">{{ option.label }}</option>
-      }
-    </select>
-  </label>
+    <label>
+      <span class="form-label d-block">Type de code</span>
+      <!-- [selected] par option : un [value] sur le select est appliqué avant que le @for crée les options. -->
+      <select class="form-control" (change)="codeFormat.set(text($event))">
+        @if (!knownFormat()) {
+          <option [value]="codeFormat()" selected>{{ codeFormat() }} (détecté)</option>
+        }
+        @for (option of formats; track option.value) {
+          <option [value]="option.value" [selected]="option.value === codeFormat()">{{ option.label }}</option>
+        }
+      </select>
+    </label>
 
-  <fieldset class="field">
-    <legend>Couleur</legend>
-    <div class="swatches">
-      @for (swatch of palette; track swatch) {
-        <button type="button" class="swatch" [style.background]="swatch" [class.active]="swatch === cardColor()"
-          [attr.aria-label]="'Couleur ' + swatch" (click)="cardColor.set(swatch)"></button>
+    <fieldset class="d-flex flex-column gap-tight">
+      <legend class="form-label">Couleur</legend>
+      <div class="d-flex flex-wrap gap-tight">
+        @for (swatch of palette; track swatch) {
+          <button type="button" class="app-card-form-swatch" [style.background]="swatch" [class.active]="swatch === cardColor()"
+            [attr.aria-label]="'Couleur ' + swatch" (click)="cardColor.set(swatch)"></button>
+        }
+        @if (customColor()) {
+          <span class="app-card-form-swatch active" [style.background]="cardColor()" aria-label="Couleur personnalisée"></span>
+        }
+      </div>
+      <div class="d-flex gap-tight">
+        <button type="button" class="btn-glass theme-neutral flex-grow-1" (click)="captureColor()">
+          <i class="bi bi-eyedropper" aria-hidden="true"></i>
+          Depuis la carte
+        </button>
+        <button type="button" class="btn-glass theme-neutral flex-grow-1" [class.active]="wheelOpen()" [attr.aria-expanded]="wheelOpen()"
+          (click)="wheelOpen.set(!wheelOpen())">
+          <i class="bi bi-palette" aria-hidden="true"></i>
+          Nuancier
+        </button>
+      </div>
+      @if (wheelOpen()) {
+        <app-color-wheel class="pt-tight" [color]="cardColor()" (colorChange)="cardColor.set($event)" />
       }
-      @if (customColor()) {
-        <span class="swatch active" [style.background]="cardColor()" aria-label="Couleur personnalisée"></span>
-      }
-    </div>
-    <div class="row">
-      <button type="button" class="ghost grow" (click)="captureColor()">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7" /></svg>
-        Depuis la carte
-      </button>
-      <button type="button" class="ghost grow" [attr.aria-expanded]="wheelOpen()" (click)="wheelOpen.set(!wheelOpen())">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.5-4-8-9-8zM7.5 12.5h0M9 8h0M14 7h0M17.5 10h0" /></svg>
-        Nuancier
-      </button>
-    </div>
-    @if (wheelOpen()) {
-      <app-color-wheel [color]="cardColor()" (colorChange)="cardColor.set($event)" />
-    }
-  </fieldset>
+    </fieldset>
+  </div>
 
-  <button type="submit" class="submit" [disabled]="!canSave()">
+  <button type="submit" class="btn-solid btn-lg theme-primary app-btn-glow" [disabled]="!canSave()">
+    <i class="bi" [class.bi-check-lg]="editing()" [class.bi-plus-lg]="!editing()" aria-hidden="true"></i>
     {{ editing() ? 'Enregistrer' : 'Ajouter la carte' }}
   </button>
 </form>

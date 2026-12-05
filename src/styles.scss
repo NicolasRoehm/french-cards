@@ -1,123 +1,31 @@
-// Identité French Stack (frenchstack.fr) en version claire : fond ardoise très pâle, bleu ciel, Satoshi pour ce que l'œil repère,
-// Inter pour ce qu'il lit. Seuls les tokens vivent ici, chaque composant garde ses propres styles.
+// ----------------------------------------------------------------------------------------------
+// Entry stylesheet: design system French Cards (docs/design-system/README.md)
+// ----------------------------------------------------------------------------------------------
+// Bootstrap 6 emits its CSS in cascade layers:
+// colors, config, root, reboot, layout, content, forms, components, custom, helpers, utilities.
+// Project styles (foundations, extensions, every Angular component) go in `custom`: utilities still win.
 
-@font-face {
-  font-family: 'Satoshi';
-  src: url('/fonts/Satoshi-Variable.woff2') format('woff2');
-  font-weight: 300 900;
-  font-display: swap;
-}
+@use 'sass:meta';
+@use 'scss/config/variables' as *;
 
-@font-face {
-  font-family: 'Inter';
-  src: url('/fonts/inter.ttf') format('truetype');
-  font-weight: 100 900;
-  font-display: swap;
-}
+// Layer 1: Bootstrap 6, only the modules the app uses, each configured in its own file
+@use 'scss/bootstrap/theme';
+@use 'scss/bootstrap/root';
+@use 'scss/bootstrap/reboot';
+@use 'scss/bootstrap/forms';
+@use 'scss/bootstrap/button';
+@use 'scss/bootstrap/nav';
+@use 'scss/bootstrap/card';
+@use 'scss/bootstrap/badge';
+@use 'scss/bootstrap/toasts';
+@use 'scss/bootstrap/utilities';
 
-:root {
-  /* Injectées par Capacitor 8 (SystemBars) en mode edge-to-edge ; env() en repli sur le web. */
-  --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
-  --safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
-  color-scheme: light;
+@include meta.load-css('scss/foundations/fonts');
 
-  /* Fonds : page, surface (panneaux, champs), voile (pression, piste) */
-  --night: #030712;
-  --body: #f5f7fb;
-  --surface: #fff;
-  --glass: rgb(15 23 42 / 0.04);
-  --glass-strong: rgb(15 23 42 / 0.08);
-  --line: rgb(15 23 42 / 0.07);
-  --line-strong: rgb(15 23 42 / 0.14);
-  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.12);
+@layer custom {
+  // Layer 0: foundations
+  @include meta.load-css('scss/foundations/tokens');
 
-  /* Couleurs de la marque : bleu ciel pour les aplats, sa nuance foncée pour le texte (lisible sur blanc) */
-  --primary: #38bdf8;
-  --primary-ink: #030712;
-  --primary-text: #0284c7;
-  --primary-soft: rgb(56 189 248 / 0.14);
-  --success: #10b981;
-  --danger: #f43f5e;
-  --warning: #d97706;
-
-  /* Textes */
-  --text-heading: #0f172a;
-  --text-body: #334155;
-  --text-muted: #64748b;
-
-  /* Typo */
-  --font-display: 'Satoshi', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, sans-serif;
-  --font-mono: ui-monospace, 'Roboto Mono', monospace;
-
-  /* Rayons : surface (carte, panneau), element (bouton carré, champ), pill (capsule) */
-  --radius-surface: 16px;
-  --radius-element: 10px;
-  --radius-pill: 999px;
-
-  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html,
-body {
-  margin: 0;
-  min-height: 100%;
-  color: var(--text-body);
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.5;
-  background: var(--body);
-  -webkit-font-smoothing: antialiased;
-  -webkit-tap-highlight-color: transparent;
-  overscroll-behavior: none;
-}
-
-/* Halo bleu et rose du site, fixe derrière les pages */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(70% 40% at 100% 0%, rgb(56 189 248 / 0.16), transparent 70%),
-    radial-gradient(55% 30% at 0% 8%, rgb(217 70 239 / 0.06), transparent 70%),
-    var(--body);
-  pointer-events: none;
-}
-
-h1,
-h2,
-h3 {
-  color: var(--text-heading);
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
-}
-
-strong {
-  color: var(--text-heading);
-}
-
-button,
-label,
-a {
-  cursor: pointer;
-  touch-action: manipulation;
-}
-
-:focus-visible {
-  outline: 2px solid var(--primary-text);
-  outline-offset: 2px;
-}
-
-::selection {
-  color: var(--primary-ink);
-  background: var(--primary);
+  // Layer 2: extensions (next to the official class, never alone)
+  @include meta.load-css('scss/extensions/button');
 }

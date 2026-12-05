@@ -1,0 +1,41 @@
+@use '../config/variables' as *;
+
+@use '../../../node_modules/bootstrap/scss/forms/labels';
+
+@use '../../../node_modules/bootstrap/scss/forms/form-control' with (
+  $form-control-tokens: (
+    --control-min-height: 3rem,
+    --control-padding-y: .75rem,
+    --control-padding-x: 1rem,
+    --control-fg: $ink,
+    --control-bg: $surface,
+    --control-border-color: $line-color-strong,
+    --control-placeholder-color: $muted,
+    --control-border-radius: var(--radius-element),
+    --control-transition-duration: var(--hover-duration),
+    --control-transition-timing: ease,
+  )
+);
+
+// Field with a leading icon (search): `form-control form-adorn` + `form-adorn-icon` + `form-ghost`
+@use '../../../node_modules/bootstrap/scss/forms/form-adorn' with (
+  $form-adorn-tokens: (
+    --form-adorn-gap: .625rem,
+    --form-adorn-icon-color: $muted,
+  )
+);
+
+@layer components {
+  // Bootstrap 6 alpha.1 declares `$form-label-tokens` but never emits them: set them on the label itself
+  .form-label {
+    --label-margin-bottom: var(--spacer-tight);
+    --label-font-size: var(--font-size-small);
+    --label-font-weight: 600;
+    --label-color: #{$muted};
+  }
+
+  // Field being typed in takes the accent border (no token for the focus border in Bootstrap 6)
+  .form-control:focus-within {
+    --control-border-color: #{$primary-text};
+  }
+}

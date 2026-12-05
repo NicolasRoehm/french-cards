@@ -1,0 +1,122 @@
+// ----------------------------------------------------------------------------------------------
+// NOTE Project variables -----------------------------------------------------------------------
+// ----------------------------------------------------------------------------------------------
+// The only file with raw values. Loaded with `@use '../config/variables' as *;` by every DS stylesheet.
+// It also configures Bootstrap's `config` module (spacers, radii, font sizes) once for the whole build.
+// Identity: French Stack (frenchstack.fr) in a light version.
+
+@use 'sass:map';
+
+// NOTE Colours ---------------------------------------------------------------------------------
+
+$white: #fff;
+$black: #000;
+$night: #030712;   // French Stack night: deepest ink
+$ink:   #0f172a;   // headings
+$slate: #334155;   // body text
+$muted: #64748b;   // meta, labels
+
+$body-bg: #f5f7fb; // page
+$surface: $white;  // panels, fields
+
+$primary:      #38bdf8; // French Stack sky blue
+$primary-deep: #2563eb; // end of the primary gradient: white text reads on it
+$primary-text: #0284c7; // sky blue dark enough for text on white
+$success:      #10b981;
+$danger:       #f43f5e;
+$warning:      #d97706;
+$accent:       #a78bfa;
+$pink:         #d946ef;
+
+$line-color:        rgba($ink, .07);
+$line-color-strong: rgba($ink, .14);
+$veil:              rgba($ink, .04); // pressed / track background
+$veil-strong:       rgba($ink, .08);
+
+// NOTE Typography ------------------------------------------------------------------------------
+// Satoshi = what the eye spots (headings, card names), Inter = what it reads, mono = card numbers only.
+//
+//   role         size       use
+//   title        28 px      page title ("Mes cartes")
+//   heading      20 px      top bar title, panel title
+//   subheading   17 px      card name on a tile
+//   body         16 px      every text, buttons, fields
+//   small        14 px      meta, hint, label, badge
+
+$font-display: 'Satoshi', system-ui, sans-serif;
+$font-body:    'Inter', system-ui, sans-serif;
+$font-mono:    ui-monospace, 'Roboto Mono', monospace;
+
+$type-scale: (
+  small:      (font-size: .875rem,   line-height: 1.5),
+  body:       (font-size: 1rem,      line-height: 1.5),
+  subheading: (font-size: 1.0625rem, line-height: 1.25),
+  heading:    (font-size: 1.25rem,   line-height: 1.2),
+  title:      (font-size: 1.75rem,   line-height: 1.15),
+);
+
+// Bootstrap's own size names point to the roles; the steps we never use are removed
+$font-sizes: map.merge($type-scale, (
+  xs:    (font-size: .75rem, line-height: 1.25),
+  sm:    (font-size: .875rem, line-height: 1.5),
+  md:    (font-size: 1rem, line-height: 1.5),
+  lg:    (font-size: 1.25rem, line-height: 1.2),
+  xl:    (font-size: 1.75rem, line-height: 1.15),
+  "2xl": null, "3xl": null, "4xl": null, "5xl": null, "6xl": null,
+));
+
+// NOTE Spacing scale ---------------------------------------------------------------------------
+// Named after the relation between two elements (utilities `gap-related`, `p-inset`, `mt-tight`…).
+//
+//   tight     8 px   inside a unit: label ↔ field, icon ↔ text, chips of a row
+//   related  16 px   a heading and its content, fields of a form, cards of the grid, page edge
+//   block    24 px   blocks of a page (search → grid, panel → panel)
+//   inset    16 px   padding of a visible box (panel, card face)
+
+$space-scale: (
+  tight:   .5rem,
+  related: 1rem,
+  block:   1.5rem,
+  inset:   1rem,
+);
+
+// NOTE Radius scale ----------------------------------------------------------------------------
+//
+//   surface  16 px   card face, panel, code ticket
+//   element  12 px   button, field, monogram, swatch ring
+//   pill     50rem   main action, tabs, chips
+
+$radius-scale: (
+  surface: 1rem,
+  element: .75rem,
+);
+
+// NOTE Motion ----------------------------------------------------------------------------------
+
+$hover-duration: .2s;
+$move-duration:  .3s;
+$move-timing:    cubic-bezier(.2, .8, .2, 1);
+
+// ----------------------------------------------------------------------------------------------
+// NOTE Bootstrap 6 configuration ---------------------------------------------------------------
+// ----------------------------------------------------------------------------------------------
+
+@use '../../../node_modules/bootstrap/scss/config' with (
+  $enable-shadows: false,
+  $enable-gradients: false,
+  $spacers: $space-scale,
+  $radii: $radius-scale,
+  $font-sizes: $font-sizes,
+);
+
+// NOTE Bootstrap theme colour helper -----------------------------------------------------------
+// One call builds every `--<name>-*` token of a theme colour (`.theme-<name>`, `.btn-solid`, `.badge`…).
+// Light only: no `light-dark()`.
+
+@function theme-color($base, $contrast: $white, $fg: $base, $emphasis: $fg) {
+  @return (
+    "base": $base, "fg": $fg, "fg-emphasis": $emphasis, "bg": $base,
+    "bg-subtle": rgba($base, .12), "bg-muted": rgba($base, .2), "border": $base, "border-subtle": rgba($base, .3),
+    "border-muted": rgba($base, .5), "focus-ring": rgba($base, .45), "contrast": $contrast
+  );
+}

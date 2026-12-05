@@ -7,7 +7,8 @@
     "build": "ng build",
     "sync": "ng build && cap sync android",
     "open:android": "cap open android",
-    "apk": "npm run sync && cd android && ./gradlew assembleRelease"
+    "apk": "npm run sync && cd android && ./gradlew assembleRelease",
+    "lint:ds": "node scripts/lint-ds.mjs"
   },
   "dependencies": {
     "@angular/common": "^22.2.0",
@@ -24,6 +25,8 @@
     "@capacitor/filesystem": "^8.1.5",
     "@capacitor/preferences": "^8.0.1",
     "@capacitor/share": "^8.0.3",
+    "bootstrap": "6.0.0-alpha.1",
+    "bootstrap-icons": "1.13.2",
     "bwip-js": "^4.11.4",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",

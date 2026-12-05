@@ -1,55 +1,10 @@
-.toasts {
-  position: fixed;
-  top: calc(var(--safe-top) + 72px);
-  right: 16px;
-  left: 16px;
-  z-index: 40;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  pointer-events: none;
-}
-
-// Panneau blanc, pastille de couleur selon le type
-.toast {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 16px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-element);
-  color: var(--text-heading);
-  font: inherit;
-  font-weight: 600;
-  text-align: left;
-  background: rgb(255 255 255 / 0.94);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 12px 28px -12px rgb(15 23 42 / 0.3);
-  pointer-events: auto;
-  animation: pop 0.25s var(--ease);
-
-  &::before {
-    content: '';
-    flex: none;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--primary);
-  }
-
-  &.success::before {
-    background: var(--success);
-  }
-
-  &.error::before {
-    background: var(--danger);
-  }
-}
-
-@keyframes pop {
-  from {
-    transform: translateY(-8px);
-    opacity: 0;
+@layer custom {
+  .app-toasts {
+    position: fixed;
+    top: calc(var(--safe-top) + 4.5rem);
+    right: 0;
+    left: 0;
+    z-index: var(--z-toast);
+    pointer-events: none;
   }
 }

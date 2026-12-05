@@ -2,8 +2,14 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 import { CameraService } from './core/camera.service';
-import { ToastService } from './core/toast.service';
+import { ToastKind, ToastService } from './core/toast.service';
 import { CameraComponent } from './ui/camera/camera.component';
+
+const TOAST_ICONS: Record<ToastKind, string> = {
+  info: 'bi-info-circle-fill fg-primary',
+  success: 'bi-check-circle-fill fg-success',
+  error: 'bi-exclamation-circle-fill fg-danger',
+};
 
 @Component({
   selector: 'app-root',
@@ -13,9 +19,14 @@ import { CameraComponent } from './ui/camera/camera.component';
     @if (camera.request(); as request) {
       <app-camera [mode]="request.mode" />
     }
-    <div class="toasts" aria-live="polite">
+    <div class="app-toasts d-flex flex-column gap-tight px-related" aria-live="polite">
       @for (item of toast.toasts(); track item.id) {
-        <button type="button" class="toast" [class.success]="item.kind === 'success'" [class.error]="item.kind === 'error'" (click)="toast.dismiss(item.id)">{{ item.text }}</button>
+        <button type="button" class="toast show text-start" (click)="toast.dismiss(item.id)">
+          <span class="toast-body d-flex align-items-center gap-tight fw-semibold">
+            <i class="bi" [class]="icons[item.kind]" aria-hidden="true"></i>
+            {{ item.text }}
+          </span>
+        </button>
       }
     </div>
   `,
@@ -25,4 +36,5 @@ import { CameraComponent } from './ui/camera/camera.component';
 export class App {
   protected readonly toast = inject(ToastService);
   protected readonly camera = inject(CameraService);
+  protected readonly icons = TOAST_ICONS;
 }

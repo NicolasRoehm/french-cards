@@ -1,0 +1,14 @@
+@use '../config/variables' as *;
+
+// Panel: white surface, hairline, soft shadow (transfer steps)
+@use '../../../node_modules/bootstrap/scss/card' with (
+  $card-tokens: (
+    --card-spacer-x: var(--spacer-inset),
+    --card-spacer-y: var(--spacer-inset),
+    --card-body-gap: .75rem,
+    --card-border-color: $line-color,
+    --card-border-radius: var(--radius-surface),
+    --card-box-shadow: var(--box-shadow-sm),
+    --card-bg: $surface,
+  )
+);

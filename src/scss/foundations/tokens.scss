@@ -1,0 +1,79 @@
+@use '../config/variables' as *;
+
+// ----------------------------------------------------------------------------------------------
+// NOTE Project tokens (values in config/_variables.scss) ---------------------------------------
+// ----------------------------------------------------------------------------------------------
+//   --text-heading / --text-body / --text-muted / --text-accent   text roles
+//   --surface, --veil, --line-color(-strong)                       materials
+//   --font-display, --font-mono                                     families beyond the body
+//   --hover-*, --move-*                                             the two motion sets
+
+:root {
+  /* Injected by Capacitor 8 (SystemBars) edge-to-edge; env() as a web fallback */
+  --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+
+  --text-heading: #{$ink};
+  --text-body:    #{$slate};
+  --text-muted:   #{$muted};
+  --text-accent:  #{$primary-text};
+
+  --surface:           #{$surface};
+  --veil:              #{$veil};
+  --line-color:        #{$line-color};
+  --line-color-strong: #{$line-color-strong};
+
+  --brand:      #{$primary};
+  --brand-deep: #{$primary-deep};
+
+  --font-display: #{$font-display};
+
+  --hover-duration: #{$hover-duration};
+  --hover-transition:
+    color var(--hover-duration) ease,
+    background-color var(--hover-duration) ease,
+    border-color var(--hover-duration) ease,
+    box-shadow var(--hover-duration) ease,
+    opacity var(--hover-duration) ease;
+  --move-duration: #{$move-duration};
+  --move-timing:   #{$move-timing};
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --hover-duration: 0s;
+    --move-duration:  0s;
+  }
+}
+
+html,
+body {
+  min-height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+// French Stack glow (sky blue and pink), fixed behind every page
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(70% 40% at 100% 0%, rgba($primary, .16), transparent 70%),
+    radial-gradient(55% 30% at 0% 8%, rgba($pink, .06), transparent 70%),
+    $body-bg;
+  pointer-events: none;
+}
+
+button,
+label,
+a {
+  touch-action: manipulation;
+}
+
+::selection {
+  color: $white;
+  background: $primary-deep;
+}

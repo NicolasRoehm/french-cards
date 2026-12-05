@@ -2,18 +2,18 @@ import { ChangeDetectionStrategy, Component, OnInit, computed, inject, input, si
 import { Router } from '@angular/router';
 
 import { CardStore } from '../../core/card-store';
-import { FORMAT_OPTIONS, PALETTE, normalizeFormat } from '../../core/card.model';
+import { FORMAT_OPTIONS, PALETTE, isMatrixFormat, normalizeFormat } from '../../core/card.model';
 import { Scanner } from '../../core/scanner';
 import { ToastService } from '../../core/toast.service';
 import { BarcodeComponent } from '../../ui/barcode/barcode.component';
+import { CardFaceComponent } from '../../ui/card-face/card-face.component';
 import { ColorWheelComponent } from '../../ui/color-wheel/color-wheel.component';
 import { TopBarComponent } from '../../ui/top-bar/top-bar.component';
-import { readableText } from '../../ui/color';
 
 /** Ajout (après un scan ou à la main) et modification d'une carte, avec aperçu en direct. */
 @Component({
   selector: 'app-card-form-page',
-  imports: [BarcodeComponent, ColorWheelComponent, TopBarComponent],
+  imports: [BarcodeComponent, CardFaceComponent, ColorWheelComponent, TopBarComponent],
   templateUrl: './card-form.page.html',
   styleUrl: './card-form.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -42,7 +42,7 @@ export class CardFormPage implements OnInit {
   protected readonly saving = signal(false);
 
   protected readonly editing = computed(() => !!this.id());
-  protected readonly ink = computed(() => readableText(this.cardColor()));
+  protected readonly matrix = computed(() => isMatrixFormat(this.codeFormat()));
   protected readonly canSave = computed(() => !!this.name().trim() && !!this.number().trim() && !this.saving());
   protected readonly knownFormat = computed(() => this.formats.some((option) => option.value === this.codeFormat()));
 

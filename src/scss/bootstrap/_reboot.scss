@@ -1,0 +1,11 @@
+@use '../config/variables' as *;
+
+@use '../../../node_modules/bootstrap/scss/content/reboot' with (
+  $type-tokens: (
+    --heading-font-family: #{$font-display},
+    --heading-font-weight: 700,
+    // No element owns its outer space: the parent spaces its children (`gap-*`)
+    --heading-margin-bottom: 0,
+    --paragraph-margin-bottom: 0,
+  )
+);

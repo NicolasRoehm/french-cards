@@ -1,0 +1,23 @@
+@use '../config/variables' as *;
+
+// Toast: white surface, theme icon (`toast show theme-success`)
+@use '../../../node_modules/bootstrap/scss/toasts' with (
+  $toast-tokens: (
+    --toast-max-width: 100%,
+    --toast-font-size: var(--font-size-body),
+    --toast-color: $ink,
+    --toast-bg: rgba($surface, .96),
+    --toast-border-color: $line-color,
+    --toast-border-radius: var(--radius-element),
+    --toast-box-shadow: var(--box-shadow-lg),
+  )
+);
+
+// A toast is a button here (tap to dismiss): keep the body font, frost the surface (no token for either)
+@layer components {
+  .toast {
+    font: inherit;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+}

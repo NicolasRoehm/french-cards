@@ -1,191 +1,70 @@
-.page {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  padding: 20px 16px calc(var(--safe-bottom) + 24px);
-}
-
-.preview {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
-  aspect-ratio: 1.586;
-  max-height: 34vh;
-  padding: 16px;
-  border-radius: var(--radius-surface);
-  background:
-    linear-gradient(135deg, rgb(255 255 255 / 0.18) 0%, transparent 45%),
-    var(--card);
-  box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 0.14),
-    0 20px 40px -18px color-mix(in srgb, var(--card) 70%, #000);
-  transition: background 0.3s var(--ease);
-
-  strong {
-    color: inherit;
-    font: 700 1.3rem/1.2 var(--font-display);
-  }
-}
-
-.preview-code {
-  padding: 8px;
-  border-radius: var(--radius-element);
-  color: #0f172a;
-  background: #fff;
-
-  // Sélecteurs plus spécifiques que ceux du composant barcode (max-height 40vh, largeur 70vw pour les QR),
-  // sinon le QR déborde de l'aperçu.
-  ::ng-deep .barcode svg {
-    max-height: 14vh;
+@layer custom {
+  .app-card-form {
+    padding-bottom: calc(var(--safe-bottom) + var(--spacer-block));
   }
 
-  ::ng-deep .barcode.matrix svg {
-    width: auto;
-    height: 14vh;
-  }
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  border: 0;
-
-  > span,
-  legend {
-    padding: 0;
-    color: var(--text-muted);
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+  // The preview stays visible while typing, centred and capped on tall screens
+  .app-card-form-preview {
+    width: min(100%, 24rem);
+    margin-inline: auto;
   }
 
-  legend {
-    margin-bottom: 8px;
-  }
-}
-
-input[type='text'],
-select {
-  width: 100%;
-  min-height: 48px;
-  padding: 10px 14px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-element);
-  outline: 0;
-  color: var(--text-heading);
-  font: inherit;
-  background: var(--surface);
-  transition: border-color 0.2s var(--ease);
-
-  &::placeholder {
-    color: var(--text-muted);
-  }
-
-  &:focus {
-    border-color: var(--primary-text);
-    box-shadow: 0 0 0 3px var(--primary-soft);
-  }
-}
-
-select {
-  appearance: none;
-  padding-right: 40px;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 12px center / 18px no-repeat,
-    var(--surface);
-
-  option {
+  // Barcode strip printed on the card: white, rounded, like the back of a real loyalty card
+  .app-card-form-code {
+    padding: .375rem .5rem;
+    border-radius: calc(var(--radius-surface) - .5rem);
     color: var(--text-heading);
     background: var(--surface);
-  }
-}
+    box-shadow: 0 1px 2px rgb(15 23 42 / .15);
 
-.row {
-  display: flex;
-  gap: 8px;
-}
+    // Full width of the strip: the barcode fills it like on the real card
+    ::ng-deep .barcode svg {
+      width: 100%;
+      height: 3.75rem;
+      max-height: none;
+    }
 
-// Bouton « glass » du site, rempli de bleu quand il est ouvert
-.ghost {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 0 16px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-element);
-  color: var(--text-heading);
-  font: inherit;
-  font-weight: 600;
-  background: var(--surface);
-  transition: background 0.2s var(--ease), color 0.2s var(--ease);
-
-  svg {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    ::ng-deep .barcode.matrix svg {
+      width: auto;
+      height: 5.5rem;
+      max-height: none;
+    }
   }
 
-  &:active {
-    background: var(--glass-strong);
+  .app-card-form-code-empty {
+    min-height: 3.75rem;
+    color: var(--text-muted);
+    font-size: var(--font-size-small);
+    background: rgb(255 255 255 / .85);
   }
 
-  &[aria-expanded='true'] {
-    border-color: var(--primary-text);
-    color: var(--primary-text);
-    background: var(--primary-soft);
+  .app-card-form-number {
+    padding-top: .25rem;
+    font: 500 var(--font-size-small) / 1.4 var(--font-mono);
+    letter-spacing: .08em;
+    text-align: center;
+    opacity: .85;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
-}
 
-.grow {
-  flex: 1;
-}
-
-.swatches {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 8px;
-}
-
-app-color-wheel {
-  margin-top: 12px;
-}
-
-.swatch {
-  width: 40px;
-  height: 40px;
-  border: 3px solid var(--surface);
-  border-radius: 50%;
-  box-shadow: 0 0 0 1px var(--line-strong);
-  transition: box-shadow 0.2s var(--ease);
-
-  &.active {
-    box-shadow: 0 0 0 2px var(--primary-text);
+  fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
   }
-}
 
-.submit {
-  min-height: 56px;
-  margin-top: 4px;
-  border: 0;
-  border-radius: var(--radius-pill);
-  color: var(--primary-ink);
-  font: inherit;
-  font-weight: 700;
-  background: var(--primary);
-  box-shadow: 0 12px 28px -12px rgb(2 132 199 / 0.55);
+  .app-card-form-swatch {
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 3px solid var(--surface);
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px var(--line-color-strong);
+    transition: var(--hover-transition);
 
-  &:disabled {
-    opacity: 0.4;
-    box-shadow: none;
+    &.active {
+      box-shadow: 0 0 0 2px var(--text-accent);
+    }
   }
 }

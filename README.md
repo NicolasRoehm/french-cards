@@ -64,11 +64,11 @@ Sur macOS < 14, le binaire `sass-embedded` ne démarre pas : préfixer les build
 
 ## Identité visuelle
 
-Reprise de [French Stack](https://www.frenchstack.fr) en version claire : fond `#f5f7fb`, surfaces blanches, bleu ciel
-`#38bdf8` (aplats) et `#0284c7` (textes),
-Satoshi pour les titres et Inter pour le texte (`public/fonts/`), drapeau hexagonal en logo. Les tokens (couleurs,
-rayons, polices) sont dans `src/styles.scss`, chaque composant garde ses propres styles. L'icône source est
-`docs/brand/icon.svg` (icône adaptative Android dans `android/app/src/main/res/drawable/`).
+Reprise de [French Stack](https://www.frenchstack.fr) en version claire, sur **Bootstrap 6** (API Sass) et
+**Bootstrap Icons**. Bleu ciel `#38bdf8`, Satoshi pour les titres et Inter pour le texte (`public/fonts/`),
+drapeau hexagonal en logo. Couches, échelles et table « une information, une forme » :
+[docs/design-system/README.md](docs/design-system/README.md). Contrôle avant chaque commit : `npm run lint:ds`.
+L'icône source est `docs/brand/icon.svg`.
 
 ## Signature
 

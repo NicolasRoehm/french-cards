@@ -1,24 +1,26 @@
-:host {
-  display: inline-flex;
-  flex: none;
-}
+@layer custom {
+  :host {
+    display: inline-flex;
+    flex: none;
+  }
 
-svg {
-  overflow: visible;
-}
+  svg {
+    overflow: visible;
+  }
 
-.bg {
-  fill: rgb(56 189 248 / 0.3);
-}
+  .bg {
+    fill: color-mix(in srgb, var(--brand) 30%, transparent);
+  }
 
-.left {
-  fill: var(--primary);
-}
+  .left {
+    fill: var(--brand);
+  }
 
-.middle {
-  fill: rgb(56 189 248 / 0.75);
-}
+  .middle {
+    fill: color-mix(in srgb, var(--brand) 75%, transparent);
+  }
 
-.right {
-  fill: rgb(56 189 248 / 0.5);
+  .right {
+    fill: color-mix(in srgb, var(--brand) 50%, transparent);
+  }
 }

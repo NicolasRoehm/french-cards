@@ -1,0 +1,15 @@
+@use '../config/variables' as *;
+
+// Badge: counter next to a title (`badge badge-subtle theme-primary`)
+@use '../../../node_modules/bootstrap/scss/badge' with (
+  $badge-tokens: (
+    --badge-padding-x: .625rem,
+    --badge-padding-y: .25rem,
+    --badge-font-size: var(--font-size-small),
+    --badge-font-weight: 600,
+    --badge-border-radius: var(--radius-pill),
+  ),
+  $badge-variants: (
+    "outline": null,
+  )
+);

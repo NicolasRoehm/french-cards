@@ -1,0 +1,45 @@
+@use '../config/variables' as *;
+
+// Main action (`btn-solid btn-lg theme-primary app-btn-glow`): French Stack sky blue sliding into a deeper
+// blue so the white text reads, a coloured glow under it, a sheen on top. Written next to the official class.
+.btn-solid.app-btn-glow {
+  background-image:
+    linear-gradient(180deg, rgba($white, .22), rgba($white, 0) 55%),
+    linear-gradient(120deg, $primary 0%, #0ea5e9 45%, $primary-deep 100%); // color-ok: gradient stop
+  border-color: transparent;
+  box-shadow:
+    inset 0 1px 0 rgba($white, .35),
+    0 10px 24px -8px rgba($primary-deep, .55),
+    0 4px 10px -4px rgba($primary, .6);
+  text-shadow: 0 1px 1px rgba($night, .18);
+  letter-spacing: .01em;
+
+  &:hover,
+  &:active {
+    color: $white;
+    border-color: transparent;
+  }
+
+  &:disabled {
+    background-image: none;
+    box-shadow: none;
+  }
+}
+
+// Round icon button sitting on a coloured surface (card screen): translucent white, inherits the ink
+.btn-icon.app-btn-on-color {
+  color: inherit;
+  background-color: rgba($white, .18);
+  border-color: rgba($white, .22);
+}
+
+// Capsule shape for a button that is not the main action (top bar action, round icon button)
+.btn-glass.app-btn-pill,
+.btn-solid.app-btn-pill {
+  --btn-border-radius: var(--radius-pill);
+}
+
+// The main action is always a capsule
+.btn-solid.app-btn-glow {
+  --btn-border-radius: var(--radius-pill);
+}

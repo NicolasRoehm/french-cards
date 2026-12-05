@@ -26,16 +26,34 @@
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": [
-              { "glob": "**/*", "input": "public" },
-              { "glob": "zxing_reader.wasm", "input": "node_modules/zxing-wasm/dist/reader", "output": "wasm" }
+              {
+                "glob": "**/*",
+                "input": "public"
+              },
+              {
+                "glob": "zxing_reader.wasm",
+                "input": "node_modules/zxing-wasm/dist/reader",
+                "output": "wasm"
+              }
             ],
-            "styles": ["src/styles.scss"]
+            "styles": [
+              "node_modules/bootstrap-icons/font/bootstrap-icons.min.css",
+              "src/styles.scss"
+            ]
           },
           "configurations": {
             "production": {
               "budgets": [
-                { "type": "initial", "maximumWarning": "1MB", "maximumError": "2MB" },
-                { "type": "anyComponentStyle", "maximumWarning": "6kB", "maximumError": "10kB" }
+                {
+                  "type": "initial",
+                  "maximumWarning": "1MB",
+                  "maximumError": "2MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "6kB",
+                  "maximumError": "10kB"
+                }
               ],
               "outputHashing": "all"
             },
@@ -50,8 +68,12 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "configurations": {
-            "production": { "buildTarget": "FrenchCards:build:production" },
-            "development": { "buildTarget": "FrenchCards:build:development" }
+            "production": {
+              "buildTarget": "FrenchCards:build:production"
+            },
+            "development": {
+              "buildTarget": "FrenchCards:build:development"
+            }
           },
           "defaultConfiguration": "development"
         }

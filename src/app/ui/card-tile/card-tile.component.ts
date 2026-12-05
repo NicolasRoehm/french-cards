@@ -1,17 +1,16 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { Card } from '../../core/card.model';
-import { readableText } from '../color';
+import { CardFaceComponent } from '../card-face/card-face.component';
 
-/** Vignette d'une carte dans la liste, au format carte bancaire : un tap ouvre le code en plein écran. */
+/** Carte de la grille : un tap ouvre le code en plein écran. */
 @Component({
   selector: 'app-card-tile',
-  imports: [RouterLink],
+  imports: [RouterLink, CardFaceComponent],
   template: `
-    <a class="tile" [routerLink]="['/card', card().id]" [style.--card]="card().color" [style.color]="ink()">
-      <span class="monogram" aria-hidden="true">{{ initial() }}</span>
-      <span class="name">{{ card().name }}</span>
+    <a class="app-card-tile" [routerLink]="['/card', card().id]" [attr.aria-label]="card().name">
+      <app-card-face [name]="card().name" [color]="card().color" [value]="card().value" [format]="card().format" />
     </a>
   `,
   styleUrl: './card-tile.component.scss',
@@ -19,6 +18,4 @@ import { readableText } from '../color';
 })
 export class CardTileComponent {
   readonly card = input.required<Card>();
-  protected readonly ink = computed(() => readableText(this.card().color));
-  protected readonly initial = computed(() => this.card().name.charAt(0).toUpperCase());
 }

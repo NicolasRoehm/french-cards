@@ -1,0 +1,34 @@
+@use '../config/variables' as *;
+
+// Variants: `btn-solid` (filled theme colour), `btn-glass` (white surface, hairline: secondary actions),
+// `btn-text` (bare). Shape and glow of the main action: extensions/button.scss (`app-btn-glow`).
+@use '../../../node_modules/bootstrap/scss/buttons/button' with (
+  $button-tokens: (
+    --btn-border-radius: var(--radius-element),
+    --btn-transition-duration: var(--hover-duration),
+    --btn-transition-timing: ease,
+  ),
+  $button-sizes: ("xs": null, "sm": null),
+  $button-variants: (
+    "outline": null,
+    "subtle": null,
+    "glass": (
+      "base":   ("bg": "bg", "color": "fg", "border-color": "border"),
+      "hover":  ("bg": "bg", "color": "fg", "border-color": "border"),
+      "active": ("bg": "bg-muted", "color": "fg", "border-color": "border")
+    )
+  )
+);
+
+// Pressed feedback on touch: a light scale (no Bootstrap token for transforms)
+@layer components {
+  .btn-solid,
+  .btn-glass,
+  .btn-text {
+    transition: var(--hover-transition), transform var(--hover-duration) ease;
+
+    &:active {
+      transform: scale(.97);
+    }
+  }
+}

@@ -1,0 +1,28 @@
+@use '../config/variables' as *;
+
+// Segmented tabs (`nav nav-pills nav-fill`): veiled track, white thumb, active text in the brand blue
+@use '../../../node_modules/bootstrap/scss/nav' with (
+  $nav-tokens: (
+    --nav-link-padding-y: .625rem,
+    --nav-link-font-weight: 600,
+    --nav-link-color: $muted,
+    --nav-link-hover-color: $ink,
+    --nav-link-hover-bg: transparent,
+    --nav-link-transition-duration: var(--hover-duration),
+  ),
+  $nav-pills-tokens: (
+    --nav-pills-bg: $veil-strong,
+    --nav-pills-padding: .25rem,
+    --nav-pills-border-radius: var(--radius-pill),
+    --nav-pills-link-active-color: $primary-text,
+    --nav-pills-link-active-bg: $surface,
+    --nav-pills-link-border-radius: var(--radius-pill),
+  )
+);
+
+// The active pill lifts off the track (no shadow token on nav links)
+@layer components {
+  .nav-pills .nav-link.active {
+    box-shadow: var(--box-shadow-xs);
+  }
+}

@@ -1,0 +1,25 @@
+@use '../config/variables' as *;
+
+@use '../../../node_modules/bootstrap/scss/theme' with (
+  $theme-colors: (
+    // White text on the sky blue, like the site's main action; `app-btn-glow` deepens it into blue for contrast
+    "primary":   theme-color($primary, $white, $primary-text),
+    "success":   theme-color($success),
+    "danger":    theme-color($danger),
+    "warning":   theme-color($warning),
+    "accent":    theme-color($accent),
+    // Neutral: white surface, ink text, hairline border (secondary buttons, panels)
+    "neutral": (
+      "base": $ink, "fg": $ink, "fg-emphasis": $ink, "bg": $surface,
+      "bg-subtle": $veil, "bg-muted": $veil-strong, "border": $line-color-strong, "border-subtle": $line-color,
+      "border-muted": $line-color-strong, "focus-ring": rgba($primary, .45), "contrast": $ink
+    ),
+    // Unused Bootstrap colours removed: less CSS shipped
+    "info": null,
+    "inverse": null,
+    "secondary": null,
+  ),
+  $theme-bgs: ("body": $body-bg, "1": $surface, "2": $veil, "3": $veil-strong),
+  $theme-fgs: ("body": $slate, "1": $ink, "2": $slate, "3": $muted),
+  $theme-borders: ("body": $line-color-strong, "muted": $line-color, "subtle": $line-color),
+);

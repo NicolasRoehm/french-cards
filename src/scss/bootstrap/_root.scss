@@ -1,0 +1,35 @@
+@use '../config/variables' as *;
+
+@use '../../../node_modules/bootstrap/scss/root' with (
+  $root-tokens: (
+    --body-font-family: #{$font-body},
+    --heading-color: $ink,
+    --link-color: $primary-text,
+    --link-hover-color: $primary-deep,
+    --link-decoration: none,
+    --font-mono: #{$font-mono},
+    --border-color: $line-color-strong,
+    --border-color-translucent: $line-color,
+    --shadow-color: $ink,
+    --focus-ring-color: rgba($primary, .45),
+    // Buttons and inputs: one height, padding and gap for every control (never tuned per call site)
+    --btn-input-min-height: 3rem,
+    --btn-input-padding-y: .625rem,
+    --btn-input-padding-x: 1.25rem,
+    --btn-input-gap: .5rem,
+    --btn-input-font-weight: 600,
+    --btn-input-border-radius: var(--radius-element),
+    --btn-input-lg-min-height: 3.5rem,
+    --btn-input-lg-padding-x: 1.5rem,
+    --btn-input-lg-font-size: var(--font-size-body),
+    --btn-input-lg-border-radius: var(--radius-pill),
+  )
+);
+
+// Light only (the app follows French Stack's light identity, not the system theme)
+@layer root {
+  :root {
+    color-scheme: light;
+    scrollbar-gutter: auto;
+  }
+}

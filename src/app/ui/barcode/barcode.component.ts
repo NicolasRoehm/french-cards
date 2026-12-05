@@ -25,6 +25,8 @@ export class BarcodeComponent {
   readonly value = input.required<string>();
   readonly format = input.required<string>();
   readonly showText = input(true);
+  /** Étire un code 1D sur toute la largeur (aperçu sur la carte) : les barres restent proportionnelles entre elles. */
+  readonly stretch = input(false);
 
   private readonly sanitizer = inject(DomSanitizer);
   protected readonly matrix = computed(() => isMatrixFormat(this.format()));
@@ -44,7 +46,7 @@ export class BarcodeComponent {
         paddingwidth: matrix ? 2 : 6,
         paddingheight: 2,
       });
-      return this.sanitizer.bypassSecurityTrustHtml(markup);
+      return this.sanitizer.bypassSecurityTrustHtml(this.stretch() && !matrix ? markup.replace('<svg ', '<svg preserveAspectRatio="none" ') : markup);
     } catch {
       // Valeur incompatible avec le format (checksum EAN…) : on retente en Code 128.
       if (bcid === 'code128') return null;
