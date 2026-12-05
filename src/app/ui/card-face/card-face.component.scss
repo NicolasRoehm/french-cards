@@ -1,4 +1,5 @@
-// Plastic card: sheen across the top, two soft discs in the corner, inner hairline, shadow tinted by the card
+// Plastic card: sheen across the top, a large shop icon in ghost (bottom right, cropped by the edge),
+// inner hairline, shadow tinted by the card
 @layer custom {
   :host {
     position: relative;
@@ -10,9 +11,8 @@
     border-radius: var(--radius-surface);
     overflow: hidden;
     isolation: isolate;
+    container-type: inline-size;
     background:
-      radial-gradient(circle at 100% 100%, color-mix(in srgb, currentColor 14%, transparent) 0 32%, transparent 32.5%),
-      radial-gradient(circle at 115% 70%, color-mix(in srgb, currentColor 9%, transparent) 0 38%, transparent 38.5%),
       linear-gradient(160deg, color-mix(in srgb, var(--card), #fff 12%), var(--card) 55%, color-mix(in srgb, var(--card), #000 18%)); // color-ok: shading of the card colour
     box-shadow:
       inset 0 0 0 1px rgb(255 255 255 / .16),
@@ -28,16 +28,17 @@
     pointer-events: none;
   }
 
-  .app-card-face-monogram {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 1.875rem;
-    height: 1.875rem;
-    border-radius: var(--radius-element);
-    font: 700 var(--font-size-body) / 1 var(--font-display);
-    background: color-mix(in srgb, currentColor 16%, transparent);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 22%, transparent);
+  // Ghost icon: one library (Phosphor light), sized on the card height so every card gets the same weight
+  .app-card-face-ghost {
+    position: absolute;
+    right: -6%;
+    bottom: -14%;
+    z-index: -1;
+    font-size: 50cqw; // typo-ok: sized on the card, not a text role
+    line-height: 1;
+    opacity: .16;
+    transform: rotate(-12deg);
+    pointer-events: none;
   }
 
   .app-card-face-format {
@@ -56,24 +57,19 @@
     -webkit-box-orient: vertical;
   }
 
-  .app-card-face-number {
-    font: 500 var(--font-size-small) / 1.5 var(--font-mono);
-    letter-spacing: .08em;
-    opacity: .8;
-  }
-
-  // Large face (form preview): name in the header, barcode strip below
+  // Large face (form preview): name in the header, barcode strip below, ghost behind the header
   :host(.app-card-face-lg) {
     padding: var(--spacer-inset);
-
-    .app-card-face-monogram {
-      width: 2.25rem;
-      height: 2.25rem;
-    }
 
     .app-card-face-name {
       font-size: var(--font-size-heading);
       -webkit-line-clamp: 1;
+    }
+
+    .app-card-face-ghost {
+      top: -10%;
+      bottom: auto;
+      font-size: 40cqw;
     }
   }
 

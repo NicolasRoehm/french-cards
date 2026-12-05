@@ -18,6 +18,8 @@ Pas de compte, pas de serveur, pas de publicité : les cartes restent sur le té
   tronqué pris au vol), format détecté automatiquement. La couleur de la carte est devinée au passage.
 * **Couleur** : Palette, nuancier (roue + luminosité) ou *Depuis la carte* : couleur dominante en direct, ou
   touche sur l'image pour viser une zone précise.
+* **Icône** : Une icône de commerce en filigrane sur chaque carte (caddie, panier, vin, burger, pharmacie…),
+  devinée d'après le nom de l'enseigne ou choisie dans une liste.
 * **Caisse** : Code-barres en grand, numéro lisible dessous, luminosité de l'écran poussée au maximum.
 * **Formats** : Code 128, EAN-13, EAN-8, UPC, Code 39, ITF, QR code, Data Matrix, PDF417 et Aztec.
 * **Classement** : Les cartes utilisées récemment remontent en tête, une recherche filtre par nom.
@@ -65,7 +67,7 @@ Sur macOS < 14, le binaire `sass-embedded` ne démarre pas : préfixer les build
 ## Identité visuelle
 
 Reprise de [French Stack](https://www.frenchstack.fr) en version claire, sur **Bootstrap 6** (API Sass) et
-**Bootstrap Icons**. Bleu ciel `#38bdf8`, Satoshi pour les titres et Inter pour le texte (`public/fonts/`),
+**Phosphor Icons** (une seule bibliothèque d'icônes pour toute l'app). Bleu ciel `#38bdf8`, Satoshi pour les titres et Inter pour le texte (`public/fonts/`),
 drapeau hexagonal en logo. Couches, échelles et table « une information, une forme » :
 [docs/design-system/README.md](docs/design-system/README.md). Contrôle avant chaque commit : `npm run lint:ds`.
 L'icône source est `docs/brand/icon.svg`.

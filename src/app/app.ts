@@ -6,9 +6,9 @@ import { ToastKind, ToastService } from './core/toast.service';
 import { CameraComponent } from './ui/camera/camera.component';
 
 const TOAST_ICONS: Record<ToastKind, string> = {
-  info: 'bi-info-circle-fill fg-primary',
-  success: 'bi-check-circle-fill fg-success',
-  error: 'bi-exclamation-circle-fill fg-danger',
+  info: 'ph-info fg-primary',
+  success: 'ph-check-circle fg-success',
+  error: 'ph-warning-circle fg-danger',
 };
 
 @Component({
@@ -23,7 +23,7 @@ const TOAST_ICONS: Record<ToastKind, string> = {
       @for (item of toast.toasts(); track item.id) {
         <button type="button" class="toast show text-start" (click)="toast.dismiss(item.id)">
           <span class="toast-body d-flex align-items-center gap-tight fw-semibold">
-            <i class="bi" [class]="icons[item.kind]" aria-hidden="true"></i>
+            <i class="ph" [class]="icons[item.kind]" aria-hidden="true"></i>
             {{ item.text }}
           </span>
         </button>

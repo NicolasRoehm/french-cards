@@ -54,19 +54,6 @@
     }
   }
 
-  .round {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border: 0;
-    border-radius: 50%;
-    color: #fff; // color-ok: over the video
-    background: rgb(0 0 0 / 0.45);
-
-    font-size: var(--font-size-heading);
-  }
 
   /* Jauge de confirmation sous le cadre. */
   .progress {
@@ -111,10 +98,6 @@
     right: 16px;
   }
 
-  .zoom {
-    font: inherit;
-    font-weight: 700;
-  }
 
   .hint,
   .info {

@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 
 import { CardStore } from '../../core/card-store';
 import { FORMAT_OPTIONS, PALETTE, isMatrixFormat, normalizeFormat } from '../../core/card.model';
+import { CARD_ICONS, guessIcon } from '../../core/card-icons';
 import { Scanner } from '../../core/scanner';
 import { ToastService } from '../../core/toast.service';
 import { BarcodeComponent } from '../../ui/barcode/barcode.component';
@@ -33,17 +34,22 @@ export class CardFormPage implements OnInit {
 
   protected readonly palette = PALETTE;
   protected readonly formats = FORMAT_OPTIONS;
+  protected readonly icons = CARD_ICONS;
 
   protected readonly name = signal('');
   protected readonly number = signal('');
   protected readonly codeFormat = signal('CODE128');
   protected readonly cardColor = signal(PALETTE[0]);
   protected readonly wheelOpen = signal(false);
+  /** Icône choisie à la main ; vide = devinée d'après le nom (et suit le nom tant qu'on n'en choisit pas). */
+  protected readonly pickedIcon = signal('');
+  protected readonly iconsOpen = signal(false);
   protected readonly saving = signal(false);
 
   protected readonly editing = computed(() => !!this.id());
   protected readonly matrix = computed(() => isMatrixFormat(this.codeFormat()));
   protected readonly canSave = computed(() => !!this.name().trim() && !!this.number().trim() && !this.saving());
+  protected readonly icon = computed(() => this.pickedIcon() || guessIcon(this.name()));
   protected readonly knownFormat = computed(() => this.formats.some((option) => option.value === this.codeFormat()));
 
   ngOnInit(): void {
@@ -58,6 +64,7 @@ export class CardFormPage implements OnInit {
       this.number.set(card.value);
       this.codeFormat.set(card.format);
       this.cardColor.set(card.color);
+      this.pickedIcon.set(card.icon ?? '');
       return;
     }
     this.number.set(this.value() ?? '');
@@ -92,7 +99,7 @@ export class CardFormPage implements OnInit {
     event.preventDefault();
     if (!this.canSave()) return;
     this.saving.set(true);
-    const input = { name: this.name(), value: this.number().trim(), format: this.codeFormat(), color: this.cardColor() };
+    const input = { name: this.name(), value: this.number().trim(), format: this.codeFormat(), color: this.cardColor(), icon: this.pickedIcon() || undefined };
     const id = this.id();
     if (id) {
       await this.store.update(id, input);
@@ -107,6 +114,11 @@ export class CardFormPage implements OnInit {
 
   /** Couleur hors palette (roue, caméra) : affichée comme pastille personnalisée. */
   protected readonly customColor = computed(() => !this.palette.includes(this.cardColor()));
+
+  /** Retoucher l'icône devinée la fige ; retoucher l'icône choisie revient à la deviner. */
+  protected pickIcon(id: string): void {
+    this.pickedIcon.set(id === this.pickedIcon() ? '' : id);
+  }
 
   protected text(event: Event): string {
     return (event.target as HTMLInputElement).value;

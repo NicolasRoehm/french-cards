@@ -55,6 +55,27 @@
     border: 0;
   }
 
+  // Current icon, drawn like a swatch so the two pickers read the same
+  .app-card-form-icon-current {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-pill);
+    color: var(--text-heading);
+    font-size: var(--font-size-heading);
+    background: var(--surface);
+    box-shadow: 0 0 0 1px var(--line-color-strong);
+  }
+
+  // Icon grid: as many square buttons as fit, every one the size of a button
+  .app-card-form-icons {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(3rem, 1fr));
+    gap: var(--spacer-tight);
+    --btn-font-size: var(--font-size-heading);
+  }
+
   .app-card-form-swatch {
     width: 2.5rem;
     height: 2.5rem;

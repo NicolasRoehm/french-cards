@@ -1,10 +1,13 @@
 @use '../config/variables' as *;
 
-// Variants: `btn-solid` (filled theme colour), `btn-glass` (white surface, hairline: secondary actions),
-// `btn-text` (bare). Shape and glow of the main action: extensions/button.scss (`app-btn-glow`).
+// One button language (docs/design-system/README.md, "Buttons"):
+// - every button is a capsule with a visible surface: what has a surface is tappable, nothing else is;
+// - two variants only: `btn-solid` (the main action, always with `app-btn-glow`) and `btn-glass` (every other action);
+// - `btn-icon` makes the same button square-round, `btn-lg` is for the main action and the buttons on its row.
+// The bare `btn-text`, `outline` and `subtle` variants are removed: they drew buttons without a surface.
 @use '../../../node_modules/bootstrap/scss/buttons/button' with (
   $button-tokens: (
-    --btn-border-radius: var(--radius-element),
+    --btn-border-radius: var(--radius-pill),
     --btn-transition-duration: var(--hover-duration),
     --btn-transition-timing: ease,
   ),
@@ -12,6 +15,7 @@
   $button-variants: (
     "outline": null,
     "subtle": null,
+    "text": null,
     "glass": (
       "base":   ("bg": "bg", "color": "fg", "border-color": "border"),
       "hover":  ("bg": "bg", "color": "fg", "border-color": "border"),
@@ -20,15 +24,26 @@
   )
 );
 
-// Pressed feedback on touch: a light scale (no Bootstrap token for transforms)
 @layer components {
+  // Pressed feedback on touch: a light scale (no Bootstrap token for transforms)
   .btn-solid,
-  .btn-glass,
-  .btn-text {
+  .btn-glass {
     transition: var(--hover-transition), transform var(--hover-duration) ease;
 
     &:active {
       transform: scale(.97);
+    }
+  }
+
+  // A secondary action is raised a little off the page: elevation is what says "tappable"
+  .btn-glass {
+    box-shadow: 0 1px 2px rgba($ink, .06), 0 2px 8px -4px rgba($ink, .12);
+
+    // Selected (toggle open, picked option): sky blue tint and border, the same everywhere
+    &.active {
+      --btn-active-color: var(--primary-fg);
+      --btn-active-bg: var(--primary-bg-subtle);
+      --btn-active-border-color: var(--primary-border);
     }
   }
 }

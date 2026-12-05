@@ -6,11 +6,13 @@ export interface Card {
   /** Format normalisé : CODE128, EAN13, QRCODE… */
   format: string;
   color: string;
+  /** Icône Phosphor en filigrane, choisie dans le catalogue (card-icons.ts). Absente : devinée d'après le nom. */
+  icon?: string;
   createdAt: number;
   usedAt: number;
 }
 
-export type CardInput = Pick<Card, 'name' | 'value' | 'format' | 'color'>;
+export type CardInput = Pick<Card, 'name' | 'value' | 'format' | 'color' | 'icon'>;
 
 /** Format normalisé → identifiant bwip-js. Couvre les formats ML Kit et ceux de l'ancienne app. */
 const BCID: Record<string, string> = {
@@ -62,6 +64,7 @@ export function createCard(input: CardInput): Card {
     value: input.value.trim(),
     format: normalizeFormat(input.format),
     color: input.color || PALETTE[0],
+    ...(input.icon ? { icon: input.icon } : {}),
     createdAt: now,
     usedAt: 0,
   };

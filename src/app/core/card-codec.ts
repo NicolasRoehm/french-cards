@@ -3,7 +3,8 @@ import { Card, CardInput, PALETTE, normalizeFormat } from './card.model';
 /** Préfixe du QR code de transfert entre téléphones. */
 export const TRANSFER_PREFIX = 'FC1:';
 
-type CompactCard = [name: string, value: string, format: string, color: string];
+/** L'icône (5e champ) est optionnelle : une version plus ancienne de l'app l'ignore simplement. */
+type CompactCard = [name: string, value: string, format: string, color: string, icon?: string];
 
 // ---------------------------------------------------------------------------
 // Fichier de sauvegarde (JSON lisible)
@@ -14,7 +15,7 @@ export function toBackupJson(cards: Card[]): string {
     app: 'french-cards',
     version: 2,
     exportedAt: new Date().toISOString(),
-    cards: cards.map(({ name, value, format, color }) => ({ name, value, format, color })),
+    cards: cards.map(({ name, value, format, color, icon }) => ({ name, value, format, color, ...(icon ? { icon } : {}) })),
   };
   return JSON.stringify(payload, null, 2);
 }
@@ -50,6 +51,7 @@ export function parseLegacyCard(item: unknown): CardInput | null {
     name: String(record['name'] ?? '').trim() || 'Carte',
     format: normalizeFormat(record['format'] as string),
     color: String(record['color'] ?? record['hexColor'] ?? '') || PALETTE[0],
+    ...(typeof record['icon'] === 'string' && record['icon'] ? { icon: record['icon'] } : {}),
   };
 }
 
@@ -58,7 +60,7 @@ export function parseLegacyCard(item: unknown): CardInput | null {
 // ---------------------------------------------------------------------------
 
 export async function encodeTransfer(cards: Card[]): Promise<string> {
-  const compact: CompactCard[] = cards.map((c) => [c.name, c.value, c.format, c.color]);
+  const compact: CompactCard[] = cards.map((c) => (c.icon ? [c.name, c.value, c.format, c.color, c.icon] : [c.name, c.value, c.format, c.color]));
   const bytes = await pipeThrough(new TextEncoder().encode(JSON.stringify(compact)), new CompressionStream('deflate-raw'));
   return TRANSFER_PREFIX + toBase64Url(bytes);
 }
@@ -67,7 +69,7 @@ async function decodeTransfer(text: string): Promise<CardInput[]> {
   try {
     const bytes = await pipeThrough(fromBase64Url(text.slice(TRANSFER_PREFIX.length)), new DecompressionStream('deflate-raw'));
     const compact = JSON.parse(new TextDecoder().decode(bytes)) as CompactCard[];
-    return compact.map(([name, value, format, color]) => ({ name, value, format, color }));
+    return compact.map(([name, value, format, color, icon]) => ({ name, value, format, color, ...(icon ? { icon } : {}) }));
   } catch {
     throw new Error('QR code de transfert illisible.');
   }

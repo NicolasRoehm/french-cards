@@ -26,20 +26,22 @@
   }
 }
 
-// Round icon button sitting on a coloured surface (card screen): translucent white, inherits the ink
-.btn-icon.app-btn-on-color {
-  color: inherit;
-  background-color: rgba($white, .18);
-  border-color: rgba($white, .22);
-}
-
-// Capsule shape for a button that is not the main action (top bar action, round icon button)
-.btn-glass.app-btn-pill,
-.btn-solid.app-btn-pill {
-  --btn-border-radius: var(--radius-pill);
-}
-
-// The main action is always a capsule
-.btn-solid.app-btn-glow {
-  --btn-border-radius: var(--radius-pill);
+// The same secondary button on a coloured surface (card screen, camera): its glass takes the ink of the
+// surface (white or ink) instead of the white of the page. Same shape, same border, same size.
+.btn-glass.app-btn-on-color {
+  --btn-color: currentColor;
+  --btn-bg: color-mix(in srgb, currentColor 16%, transparent);
+  --btn-border-color: color-mix(in srgb, currentColor 30%, transparent);
+  --btn-hover-color: currentColor;
+  --btn-hover-bg: var(--btn-bg);
+  --btn-hover-border-color: var(--btn-border-color);
+  --btn-active-color: currentColor;
+  --btn-active-bg: color-mix(in srgb, currentColor 26%, transparent);
+  --btn-active-border-color: var(--btn-border-color);
+  --btn-disabled-color: currentColor;
+  --btn-disabled-bg: var(--btn-bg);
+  --btn-disabled-border-color: var(--btn-border-color);
+  box-shadow: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }

@@ -10,8 +10,8 @@ import { LogoComponent } from '../logo/logo.component';
   template: `
     <header class="app-top-bar d-flex align-items-center gap-tight px-related">
       @if (back()) {
-        <button type="button" class="btn-text btn-icon theme-neutral app-top-bar-back" aria-label="Retour" (click)="location.back()">
-          <i class="bi bi-chevron-left" aria-hidden="true"></i>
+        <button type="button" class="btn-glass btn-icon theme-neutral" aria-label="Retour" (click)="location.back()">
+          <i class="ph ph-caret-left" aria-hidden="true"></i>
         </button>
         <h1 class="app-top-bar-title flex-grow-1 text-truncate">{{ title() }}</h1>
       } @else {

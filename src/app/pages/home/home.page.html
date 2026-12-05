@@ -1,6 +1,6 @@
 <app-top-bar>
-  <a class="btn-glass theme-neutral app-btn-pill" routerLink="/transfer" aria-label="Transférer mes cartes">
-    <i class="bi bi-phone-flip" aria-hidden="true"></i>
+  <a class="btn-glass theme-neutral" routerLink="/transfer" aria-label="Transférer mes cartes">
+    <i class="ph ph-arrows-left-right" aria-hidden="true"></i>
     Transférer
   </a>
 </app-top-bar>
@@ -14,7 +14,7 @@
 
     @if (store.cards().length > 5) {
       <label class="form-control form-adorn">
-        <span class="form-adorn-icon"><i class="bi bi-search" aria-hidden="true"></i></span>
+        <span class="form-adorn-icon"><i class="ph ph-magnifying-glass" aria-hidden="true"></i></span>
         <input class="form-ghost" type="search" placeholder="Rechercher une carte" aria-label="Rechercher une carte"
           [value]="query()" (input)="query.set($any($event.target).value)" />
       </label>
@@ -40,11 +40,11 @@
 </main>
 
 <div class="app-home-actions d-flex justify-content-end align-items-center gap-tight">
-  <a class="btn-glass btn-lg btn-icon theme-neutral app-btn-pill app-home-manual" routerLink="/card/new" aria-label="Saisir une carte à la main">
-    <i class="bi bi-pencil" aria-hidden="true"></i>
+  <a class="btn-glass btn-lg btn-icon theme-neutral" routerLink="/card/new" aria-label="Saisir une carte à la main">
+    <i class="ph ph-pencil-simple" aria-hidden="true"></i>
   </a>
   <button type="button" class="btn-solid btn-lg theme-primary app-btn-glow" (click)="flow.scan()">
-    <i class="bi bi-upc-scan" aria-hidden="true"></i>
+    <i class="ph ph-scan" aria-hidden="true"></i>
     Scanner une carte
   </button>
 </div>

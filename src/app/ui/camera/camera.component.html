@@ -5,8 +5,8 @@
   <div class="frame" #frame [class.locked]="locked()" [class.hidden]="frozen()"></div>
 
   <header class="top">
-    <button type="button" class="round" aria-label="Fermer" (click)="cancel()">
-      <i class="bi bi-x-lg" aria-hidden="true"></i>
+    <button type="button" class="btn-glass btn-icon app-btn-on-color" aria-label="Fermer" (click)="cancel()">
+      <i class="ph ph-x" aria-hidden="true"></i>
     </button>
     <p>
       @if (error()) {
@@ -23,7 +23,7 @@
 
   <div class="tools">
     @if (maxZoom() > 1) {
-      <button type="button" class="round zoom" (click)="toggleZoom()" aria-label="Changer le zoom">×{{ zoom() }}</button>
+      <button type="button" class="btn-glass btn-icon app-btn-on-color" (click)="toggleZoom()" aria-label="Changer le zoom">×{{ zoom() }}</button>
     }
   </div>
 
@@ -35,13 +35,13 @@
     <footer class="bottom">
       <span class="chip" [style.background]="color()" [style.color]="ink()">{{ color() ?? '…' }}</span>
       @if (frozen()) {
-        <button type="button" class="btn-text btn-lg app-btn-on-color app-btn-pill" (click)="resume()">
-          <i class="bi bi-arrow-repeat" aria-hidden="true"></i>
+        <button type="button" class="btn-glass btn-lg app-btn-on-color" (click)="resume()">
+          <i class="ph ph-arrow-clockwise" aria-hidden="true"></i>
           Reprendre
         </button>
       }
       <button type="button" class="btn-solid btn-lg theme-primary app-btn-glow" [disabled]="!color()" (click)="useColor()">
-        <i class="bi bi-check-lg" aria-hidden="true"></i>
+        <i class="ph ph-check" aria-hidden="true"></i>
         Utiliser
       </button>
     </footer>
