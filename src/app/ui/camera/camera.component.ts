@@ -14,7 +14,7 @@ import { App } from '@capacitor/app';
 import type { PluginListenerHandle } from '@capacitor/core';
 
 import { CameraMode, CameraService } from '../../core/camera.service';
-import { DecodedCode, colorAt, decode, dominantColor } from '../../core/vision';
+import { DecodedCode, colorAt, decode, decoderName, dominantColor } from '../../core/vision';
 import { readableText } from '../color';
 
 /** Le code doit être relu à l'identique sur autant d'images… */
@@ -25,6 +25,14 @@ const MIN_STEADY_MS = 450;
 const WARMUP_MS = 700;
 /** Côté max de l'image envoyée au décodeur. */
 const DECODE_SIZE = 1280;
+/** Zoom matériel visé : on tient le téléphone plus loin, là où l'objectif fait la mise au point. */
+const TARGET_ZOOM = 2;
+
+/** Réglages caméra hors des typings DOM (Chrome Android les expose). */
+interface CameraCapabilities extends MediaTrackCapabilities {
+  focusMode?: string[];
+  zoom?: { min: number; max: number };
+}
 
 interface Candidate extends DecodedCode {
   hits: number;
@@ -57,6 +65,14 @@ export class CameraComponent implements AfterViewInit, OnDestroy {
   /** Image figée après une touche (mode couleur). */
   protected readonly frozen = signal(false);
   protected readonly ink = computed(() => readableText(this.color() ?? '#000000'));
+  /** Zoom matériel appliqué (1 si non pris en charge). */
+  protected readonly zoom = signal(1);
+  protected readonly maxZoom = signal(1);
+  /** Ligne de diagnostic : résolution, mise au point, moteur, analyses. */
+  protected readonly info = signal('');
+  private scans = 0;
+  private track?: MediaStreamTrack;
+  private capabilities: CameraCapabilities = {};
 
   private stream?: MediaStream;
   private backHandle?: Promise<PluginListenerHandle>;
@@ -74,9 +90,11 @@ export class CameraComponent implements AfterViewInit, OnDestroy {
         audio: false,
         video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } },
       });
-      const [track] = this.stream.getVideoTracks();
-      // Mise au point continue quand le téléphone la propose (ignoré sinon).
-      await track?.applyConstraints({ advanced: [{ focusMode: 'continuous' } as MediaTrackConstraintSet] }).catch(() => undefined);
+      this.track = this.stream.getVideoTracks()[0];
+      this.capabilities = (this.track?.getCapabilities?.() ?? {}) as CameraCapabilities;
+      if (this.capabilities.focusMode?.includes('continuous')) await this.constrain({ focusMode: 'continuous' });
+      this.maxZoom.set(Math.min(this.capabilities.zoom?.max ?? 1, 4));
+      if (this.maxZoom() > 1) await this.setZoom(Math.min(TARGET_ZOOM, this.maxZoom()));
       const video = this.video().nativeElement;
       video.srcObject = this.stream;
       await video.play();
@@ -84,6 +102,7 @@ export class CameraComponent implements AfterViewInit, OnDestroy {
       this.startedAt = performance.now();
       this.running = true;
       void this.loop();
+      void this.describe();
     } catch (error) {
       const name = (error as DOMException)?.name;
       this.error.set(
@@ -109,8 +128,14 @@ export class CameraComponent implements AfterViewInit, OnDestroy {
     if (color) this.camera.close({ color });
   }
 
-  /** Mode couleur : touche sur l'image = couleur de ce point, image figée. Nouvelle touche = on revise. */
+  /** Bascule ×1 / ×2 (ou max) : ×1 si la carte est loin ou très grande. */
+  protected async toggleZoom(): Promise<void> {
+    await this.setZoom(this.zoom() > 1 ? 1 : Math.min(TARGET_ZOOM, this.maxZoom()));
+  }
+
+  /** Touche sur l'image : relance la mise au point ; en mode couleur, prend aussi la couleur du point. */
   protected pick(event: PointerEvent): void {
+    void this.refocus();
     if (this.mode() !== 'color' || !this.ready()) return;
     const video = this.video().nativeElement;
     const point = this.toVideo(event.clientX, event.clientY);
@@ -124,6 +149,36 @@ export class CameraComponent implements AfterViewInit, OnDestroy {
   protected resume(): void {
     this.frozen.set(false);
     void this.video().nativeElement.play();
+  }
+
+  private async setZoom(zoom: number): Promise<void> {
+    if (await this.constrain({ zoom })) this.zoom.set(zoom);
+  }
+
+  private async refocus(): Promise<void> {
+    const modes = this.capabilities.focusMode ?? [];
+    if (modes.includes('single-shot')) await this.constrain({ focusMode: 'single-shot' });
+    if (modes.includes('continuous')) setTimeout(() => void this.constrain({ focusMode: 'continuous' }), 1200);
+  }
+
+  private async constrain(constraint: Record<string, unknown>): Promise<boolean> {
+    if (!this.track) return false;
+    return this.track
+      .applyConstraints({ advanced: [constraint as MediaTrackConstraintSet] })
+      .then(() => true)
+      .catch(() => false);
+  }
+
+  private async describe(): Promise<void> {
+    const video = this.video().nativeElement;
+    const engine = await decoderName();
+    const focus = this.capabilities.focusMode?.join('/') || 'mise au point fixe';
+    const update = () => this.info.set(`${video.videoWidth}×${video.videoHeight} · ${focus} · ${engine} · ${this.scans} analyses`);
+    update();
+    while (this.running) {
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      update();
+    }
   }
 
   private async loop(): Promise<void> {
@@ -153,6 +208,7 @@ export class CameraComponent implements AfterViewInit, OnDestroy {
     const image = this.grab(region.x - margin, region.y - margin, region.width + margin * 2, region.height + margin * 2, DECODE_SIZE);
     if (!image) return;
     const code = await decode(image);
+    this.scans++;
     if (!this.running || !code) return;
     this.confirm(code);
   }

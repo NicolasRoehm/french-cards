@@ -21,7 +21,15 @@
     </p>
   </header>
 
+  <div class="tools">
+    @if (maxZoom() > 1) {
+      <button type="button" class="round zoom" (click)="toggleZoom()" aria-label="Changer le zoom">×{{ zoom() }}</button>
+    }
+  </div>
+
   @if (mode() === 'code') {
+    <p class="hint">Recule si l’image est floue, touche l’écran pour refaire la mise au point.</p>
+    <small class="info">{{ info() }}</small>
     <div class="progress" [style.--progress]="progress()" aria-hidden="true"></div>
   } @else {
     <footer class="bottom">

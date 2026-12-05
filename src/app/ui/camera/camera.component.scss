@@ -18,7 +18,7 @@ video {
   position: absolute;
   top: 44%;
   left: 50%;
-  width: 86vw;
+  width: 72vw;
   aspect-ratio: 1.586;
   border: 3px solid rgb(255 255 255 / 0.9);
   border-radius: 18px;
@@ -75,7 +75,7 @@ video {
 /* Jauge de confirmation sous le cadre. */
 .progress {
   position: absolute;
-  top: calc(44% + 27vw + 20px);
+  top: calc(44% + 22.7vw + 20px);
   left: 50%;
   width: 50vw;
   height: 6px;
@@ -132,4 +132,36 @@ video {
   &:disabled {
     opacity: 0.45;
   }
+}
+
+.tools {
+  position: absolute;
+  top: calc(44% - 22.7vw - 64px);
+  right: 16px;
+}
+
+.zoom {
+  font: inherit;
+  font-weight: 700;
+}
+
+.hint,
+.info {
+  position: absolute;
+  right: 24px;
+  left: 24px;
+  margin: 0;
+  text-align: center;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 0.8);
+}
+
+.hint {
+  top: calc(44% + 22.7vw + 44px);
+  font-weight: 600;
+}
+
+.info {
+  bottom: calc(var(--safe-bottom) + 16px);
+  font-size: 0.7rem;
+  opacity: 0.7;
 }
