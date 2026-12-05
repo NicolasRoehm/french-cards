@@ -14,7 +14,10 @@ Pas de compte, pas de serveur, pas de publicité : les cartes restent sur le té
 
 ## Ce que fait l'app
 
-* **Scan** : Lecture du code-barres avec l'appareil photo (ML Kit), format détecté automatiquement.
+* **Scan** : Viseur au format carte, le code n'est validé qu'après plusieurs lectures identiques (plus de code
+  tronqué pris au vol), format détecté automatiquement. La couleur de la carte est devinée au passage.
+* **Couleur** : Palette, nuancier (roue + luminosité) ou *Depuis la carte* : couleur dominante en direct, ou
+  touche sur l'image pour viser une zone précise.
 * **Caisse** : Code-barres en grand, numéro lisible dessous, luminosité de l'écran poussée au maximum.
 * **Formats** : Code 128, EAN-13, EAN-8, UPC, Code 39, ITF, QR code, Data Matrix, PDF417 et Aztec.
 * **Classement** : Les cartes utilisées récemment remontent en tête, une recherche filtre par nom.
@@ -45,7 +48,7 @@ Un build manuel se lance depuis l'onglet *Actions* (`workflow_dispatch`).
 ## Développement
 
 Angular 22 (*standalone*, *signals*, *zoneless*) + Capacitor 8 (Android). Les codes-barres sont dessinés en SVG
-par bwip-js.
+par bwip-js et lus par zxing-wasm (caméra de la WebView, binaire WASM embarqué dans l'app).
 
 ```bash
 npm install

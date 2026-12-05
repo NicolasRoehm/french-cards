@@ -3,16 +3,17 @@ import { Router } from '@angular/router';
 
 import { CardStore } from '../../core/card-store';
 import { FORMAT_OPTIONS, PALETTE, normalizeFormat } from '../../core/card.model';
-import { scanCode } from '../../core/scanner';
+import { Scanner } from '../../core/scanner';
 import { ToastService } from '../../core/toast.service';
 import { BarcodeComponent } from '../../ui/barcode/barcode.component';
+import { ColorWheelComponent } from '../../ui/color-wheel/color-wheel.component';
 import { TopBarComponent } from '../../ui/top-bar/top-bar.component';
 import { readableText } from '../../ui/color';
 
 /** Ajout (après un scan ou à la main) et modification d'une carte, avec aperçu en direct. */
 @Component({
   selector: 'app-card-form-page',
-  imports: [BarcodeComponent, TopBarComponent],
+  imports: [BarcodeComponent, ColorWheelComponent, TopBarComponent],
   templateUrl: './card-form.page.html',
   styleUrl: './card-form.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -22,10 +23,13 @@ export class CardFormPage implements OnInit {
   readonly id = input<string>();
   readonly value = input<string>();
   readonly format = input<string>();
+  /** Couleur devinée pendant le scan. */
+  readonly color = input<string>();
 
   private readonly store = inject(CardStore);
   private readonly router = inject(Router);
   private readonly toast = inject(ToastService);
+  private readonly scanner = inject(Scanner);
 
   protected readonly palette = PALETTE;
   protected readonly formats = FORMAT_OPTIONS;
@@ -33,11 +37,12 @@ export class CardFormPage implements OnInit {
   protected readonly name = signal('');
   protected readonly number = signal('');
   protected readonly codeFormat = signal('CODE128');
-  protected readonly color = signal(PALETTE[0]);
+  protected readonly cardColor = signal(PALETTE[0]);
+  protected readonly wheelOpen = signal(false);
   protected readonly saving = signal(false);
 
   protected readonly editing = computed(() => !!this.id());
-  protected readonly ink = computed(() => readableText(this.color()));
+  protected readonly ink = computed(() => readableText(this.cardColor()));
   protected readonly canSave = computed(() => !!this.name().trim() && !!this.number().trim() && !this.saving());
   protected readonly knownFormat = computed(() => this.formats.some((option) => option.value === this.codeFormat()));
 
@@ -52,20 +57,32 @@ export class CardFormPage implements OnInit {
       this.name.set(card.name);
       this.number.set(card.value);
       this.codeFormat.set(card.format);
-      this.color.set(card.color);
+      this.cardColor.set(card.color);
       return;
     }
     this.number.set(this.value() ?? '');
     this.codeFormat.set(normalizeFormat(this.format()));
-    this.color.set(PALETTE[this.store.cards().length % PALETTE.length]);
+    const scanned = /^#[\da-f]{6}$/i.test(this.color() ?? '') ? this.color() : undefined;
+    this.cardColor.set(scanned ?? PALETTE[this.store.cards().length % PALETTE.length]);
   }
 
   protected async rescan(): Promise<void> {
     try {
-      const code = await scanCode();
-      if (!code) return;
-      this.number.set(code.value);
-      this.codeFormat.set(normalizeFormat(code.format));
+      const scanned = await this.scanner.scan();
+      if (!scanned) return;
+      this.number.set(scanned.code.value);
+      this.codeFormat.set(normalizeFormat(scanned.code.format));
+      // En modification, on garde la couleur choisie.
+      if (scanned.color && !this.editing()) this.cardColor.set(scanned.color);
+    } catch (error) {
+      this.toast.error(error);
+    }
+  }
+
+  protected async captureColor(): Promise<void> {
+    try {
+      const color = await this.scanner.pickColor();
+      if (color) this.cardColor.set(color);
     } catch (error) {
       this.toast.error(error);
     }
@@ -75,7 +92,7 @@ export class CardFormPage implements OnInit {
     event.preventDefault();
     if (!this.canSave()) return;
     this.saving.set(true);
-    const input = { name: this.name(), value: this.number().trim(), format: this.codeFormat(), color: this.color() };
+    const input = { name: this.name(), value: this.number().trim(), format: this.codeFormat(), color: this.cardColor() };
     const id = this.id();
     if (id) {
       await this.store.update(id, input);
@@ -87,6 +104,9 @@ export class CardFormPage implements OnInit {
     this.toast.show('Carte ajoutée', 'success');
     await this.router.navigate(['/card', card.id], { replaceUrl: true });
   }
+
+  /** Couleur hors palette (roue, caméra) : affichée comme pastille personnalisée. */
+  protected readonly customColor = computed(() => !this.palette.includes(this.cardColor()));
 
   protected text(event: Event): string {
     return (event.target as HTMLInputElement).value;

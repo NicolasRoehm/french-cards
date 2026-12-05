@@ -1,33 +1,21 @@
-import { Capacitor } from '@capacitor/core';
-import { BarcodeScanner } from '@capacitor-mlkit/barcode-scanning';
+import { Injectable, inject } from '@angular/core';
 
-export interface ScannedCode {
-  value: string;
-  format: string;
-}
+import { CameraResult, CameraService } from './camera.service';
 
-/**
- * Ouvre le scanner Google (aucune permission caméra à demander).
- * Renvoie null si l'utilisateur annule.
- */
-export async function scanCode(): Promise<ScannedCode | null> {
-  if (!Capacitor.isNativePlatform()) {
-    throw new Error('Le scan n’est disponible que dans l’app Android.');
+/** Ouvre le viseur en mode code. Renvoie null si l'utilisateur annule. */
+@Injectable({ providedIn: 'root' })
+export class Scanner {
+  private readonly camera = inject(CameraService);
+
+  async scan(): Promise<(CameraResult & { code: NonNullable<CameraResult['code']> }) | null> {
+    if (!navigator.mediaDevices?.getUserMedia) throw new Error('Aucune caméra accessible sur cet appareil.');
+    const result = await this.camera.open('code');
+    return result?.code ? { ...result, code: result.code } : null;
   }
 
-  const { available } = await BarcodeScanner.isGoogleBarcodeScannerModuleAvailable();
-  if (!available) {
-    await BarcodeScanner.installGoogleBarcodeScannerModule();
-    throw new Error('Installation du scanner Google en cours… réessaie dans quelques secondes.');
-  }
-
-  try {
-    const { barcodes } = await BarcodeScanner.scan();
-    const [barcode] = barcodes;
-    if (!barcode) return null;
-    return { value: barcode.rawValue ?? barcode.displayValue, format: barcode.format };
-  } catch (error) {
-    if (String((error as Error)?.message ?? error).toLowerCase().includes('cancel')) return null;
-    throw error;
+  /** Couleur dominante de la carte filmée, ou celle d'une zone touchée. */
+  async pickColor(): Promise<string | null> {
+    if (!navigator.mediaDevices?.getUserMedia) throw new Error('Aucune caméra accessible sur cet appareil.');
+    return (await this.camera.open('color'))?.color ?? null;
   }
 }

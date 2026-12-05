@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 
 import { CardStore } from './card-store';
 import { TRANSFER_PREFIX, parseCards } from './card-codec';
-import { scanCode } from './scanner';
+import { Scanner } from './scanner';
 import { ToastService } from './toast.service';
 
 /** Un seul point d'entrée pour « scanner » : carte de fidélité ou QR de transfert. */
@@ -12,16 +12,18 @@ export class AddCardFlow {
   private readonly router = inject(Router);
   private readonly store = inject(CardStore);
   private readonly toast = inject(ToastService);
+  private readonly scanner = inject(Scanner);
 
   async scan(): Promise<void> {
     try {
-      const code = await scanCode();
-      if (!code) return;
+      const scanned = await this.scanner.scan();
+      if (!scanned) return;
+      const { code, color } = scanned;
       if (code.value.startsWith(TRANSFER_PREFIX)) {
         await this.importText(code.value);
         return;
       }
-      await this.router.navigate(['/card/new'], { queryParams: { value: code.value, format: code.format } });
+      await this.router.navigate(['/card/new'], { queryParams: { value: code.value, format: code.format, color } });
     } catch (error) {
       this.toast.error(error);
     }

@@ -1,7 +1,7 @@
 <app-top-bar [title]="editing() ? 'Modifier la carte' : 'Nouvelle carte'" [back]="true" />
 
 <form class="page" (submit)="save($event)">
-  <div class="preview" [style.--card]="color()" [style.color]="ink()">
+  <div class="preview" [style.--card]="cardColor()" [style.color]="ink()">
     <strong>{{ name() || 'Nom de l’enseigne' }}</strong>
     @if (number()) {
       <div class="preview-code">
@@ -42,14 +42,26 @@
     <legend>Couleur</legend>
     <div class="swatches">
       @for (swatch of palette; track swatch) {
-        <button type="button" class="swatch" [style.background]="swatch" [class.active]="swatch === color()"
-          [attr.aria-label]="'Couleur ' + swatch" (click)="color.set(swatch)"></button>
+        <button type="button" class="swatch" [style.background]="swatch" [class.active]="swatch === cardColor()"
+          [attr.aria-label]="'Couleur ' + swatch" (click)="cardColor.set(swatch)"></button>
       }
-      <label class="swatch custom" [style.background]="color()" aria-label="Couleur personnalisée">
-        <input type="color" [value]="color()" (input)="color.set(text($event))" />
-        +
-      </label>
+      @if (customColor()) {
+        <span class="swatch active" [style.background]="cardColor()" aria-label="Couleur personnalisée"></span>
+      }
     </div>
+    <div class="row">
+      <button type="button" class="ghost grow" (click)="captureColor()">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7" /></svg>
+        Depuis la carte
+      </button>
+      <button type="button" class="ghost grow" [attr.aria-expanded]="wheelOpen()" (click)="wheelOpen.set(!wheelOpen())">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.5-4-8-9-8zM7.5 12.5h0M9 8h0M14 7h0M17.5 10h0" /></svg>
+        Nuancier
+      </button>
+    </div>
+    @if (wheelOpen()) {
+      <app-color-wheel [color]="cardColor()" (colorChange)="cardColor.set($event)" />
+    }
   </fieldset>
 
   <button type="submit" class="submit" [disabled]="!canSave()">

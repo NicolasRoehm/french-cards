@@ -1,0 +1,35 @@
+<div class="camera" role="dialog" aria-modal="true"
+  [attr.aria-label]="mode() === 'code' ? 'Scanner un code-barres' : 'Capturer la couleur de la carte'">
+  <video #video playsinline muted (pointerdown)="pick($event)"></video>
+
+  <div class="frame" #frame [class.locked]="locked()" [class.hidden]="frozen()"></div>
+
+  <header class="top">
+    <button type="button" class="round" aria-label="Fermer" (click)="cancel()">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+    <p>
+      @if (error()) {
+        {{ error() }}
+      } @else if (mode() === 'code') {
+        {{ locked() ? 'Code lu' : progress() ? 'Ne bouge plus…' : 'Place le code-barres dans le cadre' }}
+      } @else if (frozen()) {
+        Touche une autre zone pour ajuster
+      } @else {
+        Vise la carte, ou touche une zone pour choisir sa couleur
+      }
+    </p>
+  </header>
+
+  @if (mode() === 'code') {
+    <div class="progress" [style.--progress]="progress()" aria-hidden="true"></div>
+  } @else {
+    <footer class="bottom">
+      <span class="chip" [style.background]="color()" [style.color]="ink()">{{ color() ?? '…' }}</span>
+      @if (frozen()) {
+        <button type="button" class="ghost" (click)="resume()">Reprendre</button>
+      }
+      <button type="button" class="use" [disabled]="!color()" (click)="useColor()">Utiliser</button>
+    </footer>
+  }
+</div>
