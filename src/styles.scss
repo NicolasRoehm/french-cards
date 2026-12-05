@@ -1,4 +1,4 @@
-// Identité French Stack (frenchstack.fr) : nuit bleutée, bleu ciel, Satoshi pour ce que l'œil repère,
+// Identité French Stack (frenchstack.fr) en version claire : fond ardoise très pâle, bleu ciel, Satoshi pour ce que l'œil repère,
 // Inter pour ce qu'il lit. Seuls les tokens vivent ici, chaque composant garde ses propres styles.
 
 @font-face {
@@ -19,28 +19,31 @@
   /* Injectées par Capacitor 8 (SystemBars) en mode edge-to-edge ; env() en repli sur le web. */
   --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
   --safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Fonds : nuit (barres), page, verre (panneaux, champs) */
+  /* Fonds : page, surface (panneaux, champs), voile (pression, piste) */
   --night: #030712;
-  --body: #0f172a;
-  --glass: rgb(233 238 243 / 0.06);
-  --glass-strong: rgb(233 238 243 / 0.1);
-  --line: rgb(248 250 252 / 0.08);
-  --line-strong: rgb(233 238 243 / 0.18);
+  --body: #f5f7fb;
+  --surface: #fff;
+  --glass: rgb(15 23 42 / 0.04);
+  --glass-strong: rgb(15 23 42 / 0.08);
+  --line: rgb(15 23 42 / 0.07);
+  --line-strong: rgb(15 23 42 / 0.14);
+  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.12);
 
-  /* Couleurs de la marque */
+  /* Couleurs de la marque : bleu ciel pour les aplats, sa nuance foncée pour le texte (lisible sur blanc) */
   --primary: #38bdf8;
   --primary-ink: #030712;
+  --primary-text: #0284c7;
   --primary-soft: rgb(56 189 248 / 0.14);
-  --success: #21c997;
-  --danger: #ff3465;
-  --warning: #f59e0b;
+  --success: #10b981;
+  --danger: #f43f5e;
+  --warning: #d97706;
 
   /* Textes */
-  --text-heading: #fff;
-  --text-body: #d1d5db;
-  --text-muted: #94a3b8;
+  --text-heading: #0f172a;
+  --text-body: #334155;
+  --text-muted: #64748b;
 
   /* Typo */
   --font-display: 'Satoshi', system-ui, sans-serif;
@@ -82,8 +85,8 @@ body::before {
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(70% 45% at 100% 0%, rgb(59 130 246 / 0.22), transparent 70%),
-    radial-gradient(55% 35% at 0% 10%, rgb(217 70 239 / 0.09), transparent 70%),
+    radial-gradient(70% 40% at 100% 0%, rgb(56 189 248 / 0.16), transparent 70%),
+    radial-gradient(55% 30% at 0% 8%, rgb(217 70 239 / 0.06), transparent 70%),
     var(--body);
   pointer-events: none;
 }
@@ -110,7 +113,7 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--primary);
+  outline: 2px solid var(--primary-text);
   outline-offset: 2px;
 }
 

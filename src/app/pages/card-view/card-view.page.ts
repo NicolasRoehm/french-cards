@@ -4,6 +4,7 @@ import { Capacitor } from '@capacitor/core';
 import { ScreenBrightness } from '@capacitor-community/screen-brightness';
 
 import { CardStore } from '../../core/card-store';
+import { setSystemBars } from '../../core/system-bars';
 import { ToastService } from '../../core/toast.service';
 import { BarcodeComponent } from '../../ui/barcode/barcode.component';
 import { readableText } from '../../ui/color';
@@ -31,11 +32,13 @@ export class CardViewPage implements OnInit, OnDestroy {
       void this.router.navigate(['/']);
       return;
     }
+    setSystemBars(this.ink() === '#fff' ? 'dark' : 'light');
     void this.store.markUsed(this.id());
     void this.setBrightness(1);
   }
 
   ngOnDestroy(): void {
+    setSystemBars('light');
     void this.setBrightness(-1);
   }
 

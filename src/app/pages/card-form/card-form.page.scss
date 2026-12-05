@@ -79,7 +79,7 @@ select {
   outline: 0;
   color: var(--text-heading);
   font: inherit;
-  background: var(--glass);
+  background: var(--surface);
   transition: border-color 0.2s var(--ease);
 
   &::placeholder {
@@ -87,7 +87,8 @@ select {
   }
 
   &:focus {
-    border-color: var(--primary);
+    border-color: var(--primary-text);
+    box-shadow: 0 0 0 3px var(--primary-soft);
   }
 }
 
@@ -95,12 +96,12 @@ select {
   appearance: none;
   padding-right: 40px;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 12px center / 18px no-repeat,
-    var(--glass);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 12px center / 18px no-repeat,
+    var(--surface);
 
   option {
     color: var(--text-heading);
-    background: var(--body);
+    background: var(--surface);
   }
 }
 
@@ -122,7 +123,7 @@ select {
   color: var(--text-heading);
   font: inherit;
   font-weight: 600;
-  background: transparent;
+  background: var(--surface);
   transition: background 0.2s var(--ease), color 0.2s var(--ease);
 
   svg {
@@ -138,8 +139,8 @@ select {
   }
 
   &[aria-expanded='true'] {
-    border-color: var(--primary);
-    color: var(--primary);
+    border-color: var(--primary-text);
+    color: var(--primary-text);
     background: var(--primary-soft);
   }
 }
@@ -162,13 +163,13 @@ app-color-wheel {
 .swatch {
   width: 40px;
   height: 40px;
-  border: 3px solid var(--body);
+  border: 3px solid var(--surface);
   border-radius: 50%;
   box-shadow: 0 0 0 1px var(--line-strong);
   transition: box-shadow 0.2s var(--ease);
 
   &.active {
-    box-shadow: 0 0 0 2px var(--primary);
+    box-shadow: 0 0 0 2px var(--primary-text);
   }
 }
 
@@ -181,7 +182,7 @@ app-color-wheel {
   font: inherit;
   font-weight: 700;
   background: var(--primary);
-  box-shadow: 0 12px 32px -12px rgb(56 189 248 / 0.7);
+  box-shadow: 0 12px 28px -12px rgb(2 132 199 / 0.55);
 
   &:disabled {
     opacity: 0.4;

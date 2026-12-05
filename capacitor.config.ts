@@ -8,11 +8,11 @@ const config: CapacitorConfig = {
   appName: 'French Cards',
   webDir: 'dist/french-cards/browser',
   android: {
-    backgroundColor: '#030712',
+    backgroundColor: '#f5f7fb',
   },
   plugins: {
     SystemBars: {
-      style: 'DARK',
+      style: 'LIGHT',
     },
   },
   ...(liveReloadUrl ? { server: { url: liveReloadUrl, cleartext: true } } : {}),

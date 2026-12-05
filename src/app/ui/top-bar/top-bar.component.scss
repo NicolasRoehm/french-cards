@@ -1,4 +1,4 @@
-// Verre nuit de la navbar frenchstack.fr : neutre, flouté, filet clair en bas
+// Verre de la navbar frenchstack.fr, en clair : blanc translucide, flouté, filet en bas
 .bar {
   position: sticky;
   top: 0;
@@ -10,7 +10,7 @@
   padding: calc(var(--safe-top) + 10px) 16px 10px;
   border-bottom: 1px solid var(--line);
   color: var(--text-heading);
-  background: rgb(3 7 18 / 0.6);
+  background: rgb(255 255 255 / 0.72);
   backdrop-filter: blur(16px) saturate(140%);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
 }
@@ -29,7 +29,7 @@ h1 {
     letter-spacing: -0.02em;
 
     span {
-      color: var(--primary);
+      color: var(--primary-text);
     }
   }
 }

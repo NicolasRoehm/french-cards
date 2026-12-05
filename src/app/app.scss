@@ -10,7 +10,7 @@
   pointer-events: none;
 }
 
-// Panneau verre nuit, pastille de couleur selon le type
+// Panneau blanc, pastille de couleur selon le type
 .toast {
   display: flex;
   align-items: center;
@@ -22,10 +22,10 @@
   font: inherit;
   font-weight: 600;
   text-align: left;
-  background: rgb(15 23 42 / 0.9);
+  background: rgb(255 255 255 / 0.94);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 12px 28px -12px rgb(0 0 0 / 0.7);
+  box-shadow: 0 12px 28px -12px rgb(15 23 42 / 0.3);
   pointer-events: auto;
   animation: pop 0.25s var(--ease);
 

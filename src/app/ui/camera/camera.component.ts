@@ -16,6 +16,7 @@ import type { PluginListenerHandle } from '@capacitor/core';
 import { CameraMode, CameraService } from '../../core/camera.service';
 import { DecodedCode, colorAt, decode, decoderName, dominantColor } from '../../core/vision';
 import { readableText } from '../color';
+import { setSystemBars } from '../../core/system-bars';
 
 /** Le code doit être relu à l'identique sur autant d'images… */
 const CONFIRMATIONS = 3;
@@ -84,6 +85,7 @@ export class CameraComponent implements AfterViewInit, OnDestroy {
   private readonly canvas = document.createElement('canvas');
 
   async ngAfterViewInit(): Promise<void> {
+    setSystemBars('dark');
     this.backHandle = App.addListener('backButton', () => this.cancel()).catch(() => undefined as never);
     try {
       this.stream = await navigator.mediaDevices.getUserMedia({
@@ -114,6 +116,7 @@ export class CameraComponent implements AfterViewInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    setSystemBars('light');
     this.running = false;
     this.stream?.getTracks().forEach((track) => track.stop());
     void this.backHandle?.then((handle) => handle?.remove());

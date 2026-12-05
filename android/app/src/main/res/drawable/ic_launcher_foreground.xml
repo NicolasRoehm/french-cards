@@ -9,12 +9,12 @@
   <path android:pathData="M54.00,47.00L54.00,30.28L68.48,38.64L68.48,55.36Z" android:fillColor="#38BDF8" android:fillAlpha="0.5"/>
   <path android:pathData="M46.76,51.18L46.76,34.46L61.24,42.82L61.24,59.54Z" android:fillColor="#38BDF8" android:fillAlpha="0.75"/>
   <path android:pathData="M54.00,47.00L54.00,63.72L39.52,55.36L39.52,38.64Z" android:fillColor="#38BDF8" android:fillAlpha="1"/>
-  <path android:pathData="M39.50,70h1.26v6h-1.26z" android:fillColor="#FFFFFF" android:fillAlpha="0.9"/>
-  <path android:pathData="M43.28,70h0.63v6h-0.63z" android:fillColor="#FFFFFF" android:fillAlpha="0.9"/>
-  <path android:pathData="M47.91,70h0.63v6h-0.63z" android:fillColor="#FFFFFF" android:fillAlpha="0.9"/>
-  <path android:pathData="M51.90,70h0.63v6h-0.63z" android:fillColor="#FFFFFF" android:fillAlpha="0.9"/>
-  <path android:pathData="M55.47,70h0.63v6h-0.63z" android:fillColor="#FFFFFF" android:fillAlpha="0.9"/>
-  <path android:pathData="M60.09,70h0.63v6h-0.63z" android:fillColor="#FFFFFF" android:fillAlpha="0.9"/>
-  <path android:pathData="M63.88,70h0.63v6h-0.63z" android:fillColor="#FFFFFF" android:fillAlpha="0.9"/>
-  <path android:pathData="M67.03,70h1.47v6h-1.47z" android:fillColor="#FFFFFF" android:fillAlpha="0.9"/>
+  <path android:pathData="M39.50,70h1.26v6h-1.26z" android:fillColor="#0F172A" android:fillAlpha="0.85"/>
+  <path android:pathData="M43.28,70h0.63v6h-0.63z" android:fillColor="#0F172A" android:fillAlpha="0.85"/>
+  <path android:pathData="M47.91,70h0.63v6h-0.63z" android:fillColor="#0F172A" android:fillAlpha="0.85"/>
+  <path android:pathData="M51.90,70h0.63v6h-0.63z" android:fillColor="#0F172A" android:fillAlpha="0.85"/>
+  <path android:pathData="M55.47,70h0.63v6h-0.63z" android:fillColor="#0F172A" android:fillAlpha="0.85"/>
+  <path android:pathData="M60.09,70h0.63v6h-0.63z" android:fillColor="#0F172A" android:fillAlpha="0.85"/>
+  <path android:pathData="M63.88,70h0.63v6h-0.63z" android:fillColor="#0F172A" android:fillAlpha="0.85"/>
+  <path android:pathData="M67.03,70h1.47v6h-1.47z" android:fillColor="#0F172A" android:fillAlpha="0.85"/>
 </vector>
