@@ -21,14 +21,14 @@ video {
   width: 72vw;
   aspect-ratio: 1.586;
   border: 3px solid rgb(255 255 255 / 0.9);
-  border-radius: 18px;
+  border-radius: var(--radius-surface);
   box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.5);
   transform: translate(-50%, -50%);
   pointer-events: none;
   transition: border-color 0.2s;
 
   &.locked {
-    border-color: #22c55e;
+    border-color: var(--success);
   }
 
   &.hidden {
@@ -80,7 +80,7 @@ video {
   width: 50vw;
   height: 6px;
   border-radius: 3px;
-  background: linear-gradient(90deg, #22c55e calc(var(--progress) * 100%), rgb(255 255 255 / 0.25) 0);
+  background: linear-gradient(90deg, var(--success) calc(var(--progress) * 100%), rgb(255 255 255 / 0.25) 0);
   transform: translateX(-50%);
   transition: background 0.15s;
 }
@@ -126,8 +126,8 @@ video {
 
 .use {
   border: 0;
-  color: #fff;
-  background: #0b5cff;
+  color: var(--primary-ink);
+  background: var(--primary);
 
   &:disabled {
     opacity: 0.45;

@@ -8,7 +8,7 @@ const config: CapacitorConfig = {
   appName: 'French Cards',
   webDir: 'dist/french-cards/browser',
   android: {
-    backgroundColor: '#0b1a4f',
+    backgroundColor: '#030712',
   },
   plugins: {
     SystemBars: {

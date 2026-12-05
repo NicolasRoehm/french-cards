@@ -1,34 +1,49 @@
 .toasts {
   position: fixed;
-  top: calc(var(--safe-top) + 64px);
+  top: calc(var(--safe-top) + 72px);
   right: 16px;
   left: 16px;
-  z-index: 20;
+  z-index: 40;
   display: flex;
   flex-direction: column;
   gap: 8px;
   pointer-events: none;
 }
 
+// Panneau verre nuit, pastille de couleur selon le type
 .toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   padding: 12px 16px;
-  border: 0;
-  border-radius: 12px;
-  color: #fff;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-element);
+  color: var(--text-heading);
   font: inherit;
   font-weight: 600;
   text-align: left;
-  background: #1f2937;
-  box-shadow: 0 8px 20px -8px rgb(0 0 0 / 0.5);
+  background: rgb(15 23 42 / 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 12px 28px -12px rgb(0 0 0 / 0.7);
   pointer-events: auto;
-  animation: pop 0.2s ease-out;
+  animation: pop 0.25s var(--ease);
 
-  &.success {
-    background: #0f9d58;
+  &::before {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary);
   }
 
-  &.error {
-    background: #dc2626;
+  &.success::before {
+    background: var(--success);
+  }
+
+  &.error::before {
+    background: var(--danger);
   }
 }
 

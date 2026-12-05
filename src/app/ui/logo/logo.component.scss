@@ -1,0 +1,24 @@
+:host {
+  display: inline-flex;
+  flex: none;
+}
+
+svg {
+  overflow: visible;
+}
+
+.bg {
+  fill: rgb(56 189 248 / 0.3);
+}
+
+.left {
+  fill: var(--primary);
+}
+
+.middle {
+  fill: rgb(56 189 248 / 0.75);
+}
+
+.right {
+  fill: rgb(56 189 248 / 0.5);
+}

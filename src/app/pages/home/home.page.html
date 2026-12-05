@@ -1,17 +1,25 @@
-<app-top-bar title="French Cards">
+<app-top-bar>
   <a class="bar-action" routerLink="/transfer" aria-label="Transférer mes cartes">
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3" /></svg>
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3" /></svg>
     <span>Transférer</span>
   </a>
 </app-top-bar>
 
 <main class="page">
-  @if (store.cards().length > 5) {
-    <input class="search" type="search" placeholder="Rechercher une carte" aria-label="Rechercher une carte"
-      [value]="query()" (input)="query.set($any($event.target).value)" />
-  }
-
   @if (store.cards().length) {
+    <header class="intro">
+      <h2>Mes cartes</h2>
+      <span class="count">{{ store.cards().length }}</span>
+    </header>
+
+    @if (store.cards().length > 5) {
+      <label class="search">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4" /></svg>
+        <input type="search" placeholder="Rechercher une carte" aria-label="Rechercher une carte"
+          [value]="query()" (input)="query.set($any($event.target).value)" />
+      </label>
+    }
+
     <div class="grid">
       @for (card of visible(); track card.id) {
         <app-card-tile [card]="card" />
@@ -21,6 +29,9 @@
     </div>
   } @else {
     <section class="empty">
+      <div class="stack" aria-hidden="true">
+        <span></span><span></span><span><app-logo [size]="40" /></span>
+      </div>
       <h2>Aucune carte pour l’instant</h2>
       <p>Scanne le code-barres d’une carte de fidélité pour l’ajouter.</p>
       <p>Tu changes de téléphone ? <a routerLink="/transfer">Récupère tes cartes</a> en 10 secondes.</p>

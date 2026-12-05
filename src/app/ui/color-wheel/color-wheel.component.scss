@@ -15,7 +15,7 @@
     linear-gradient(rgb(0 0 0 / calc(1 - var(--v))), rgb(0 0 0 / calc(1 - var(--v)))),
     radial-gradient(closest-side, #fff, rgb(255 255 255 / 0)),
     conic-gradient(red, yellow, lime, cyan, blue, magenta, red);
-  box-shadow: 0 0 0 1px #d1d5db;
+  box-shadow: 0 0 0 1px var(--line-strong);
   touch-action: none;
 }
 
@@ -37,7 +37,7 @@
   width: 100%;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #4b5563;
+  color: var(--text-muted);
 
   input {
     width: 100%;

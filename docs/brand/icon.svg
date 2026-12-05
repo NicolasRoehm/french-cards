@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108">
+<defs><radialGradient id="g" cx="80%" cy="10%" r="90%"><stop offset="0" stop-color="#1d4ed8" stop-opacity=".55"/><stop offset=".6" stop-color="#0f172a" stop-opacity="0"/></radialGradient></defs>
+<rect width="108" height="108" fill="#030712"/><rect width="108" height="108" fill="url(#g)"/>
+<path d="M39.52,38.64L39.52,55.36L54.00,63.72L68.48,55.36L68.48,38.64L54.00,30.28Z" fill="#38BDF8" fill-opacity="0.3"/>
+<path d="M54.00,47.00L54.00,30.28L68.48,38.64L68.48,55.36Z" fill="#38BDF8" fill-opacity="0.5"/>
+<path d="M46.76,51.18L46.76,34.46L61.24,42.82L61.24,59.54Z" fill="#38BDF8" fill-opacity="0.75"/>
+<path d="M54.00,47.00L54.00,63.72L39.52,55.36L39.52,38.64Z" fill="#38BDF8" fill-opacity="1"/>
+<rect x="39.50" y="70" width="1.26" height="6" fill="#fff" fill-opacity=".9"/>
+<rect x="43.28" y="70" width="0.63" height="6" fill="#fff" fill-opacity=".9"/>
+<rect x="47.91" y="70" width="0.63" height="6" fill="#fff" fill-opacity=".9"/>
+<rect x="51.90" y="70" width="0.63" height="6" fill="#fff" fill-opacity=".9"/>
+<rect x="55.47" y="70" width="0.63" height="6" fill="#fff" fill-opacity=".9"/>
+<rect x="60.09" y="70" width="0.63" height="6" fill="#fff" fill-opacity=".9"/>
+<rect x="63.88" y="70" width="0.63" height="6" fill="#fff" fill-opacity=".9"/>
+<rect x="67.03" y="70" width="1.47" height="6" fill="#fff" fill-opacity=".9"/>
+</svg>
