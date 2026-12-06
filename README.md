@@ -34,11 +34,14 @@ l'écran reste aux cartes.
   (compressées). Nouveau téléphone, *⋮ → Scanner une carte* ou *⋮ → Transférer mes cartes → Recevoir*, puis viser ce QR.
 * **Fichier de sauvegarde** : *Transférer → Envoyer → Partager le fichier* (Quick Share, mail, Drive), puis
   *Recevoir → Choisir le fichier*.
+* **Copier-coller** : *Transférer → Envoyer → Copier les cartes* met la sauvegarde (JSON) dans le presse-papiers, à
+  coller dans un message ou un mail ; sur l'autre téléphone, *Recevoir → Coller depuis le presse-papiers*.
 * **Ancienne app (v3)** : *Mode édition → Exporter les cartes → Copier*, s'envoyer le texte, puis
   *Recevoir → Coller depuis le presse-papiers*. L'ancien format JSON est relu tel quel, et une mise à jour sur le
   même téléphone migre aussi les cartes stockées par la v3.
 
-Les doublons (même numéro de carte) sont ignorés à l'import.
+Une carte déjà présente (même numéro) n'est pas dupliquée à l'import : elle prend le nom, la couleur et l'icône
+importés. Une sauvegarde retouchée (couleurs corrigées…) met donc les cartes à jour en place.
 
 ## Installer l'APK
 

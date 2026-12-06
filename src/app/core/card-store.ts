@@ -10,6 +10,9 @@ const LEGACY_PREFIX = 'FrenchCards_Card_';
 
 export interface ImportResult {
   added: number;
+  /** Cartes déjà présentes (même numéro) dont le nom, le format, la couleur ou l'icône ont changé. */
+  updated: number;
+  /** Cartes déjà présentes, identiques. */
   skipped: number;
 }
 
@@ -50,17 +53,30 @@ export class CardStore {
     await this.save(this.state().map((card) => (card.id === id ? { ...card, usedAt: Date.now() } : card)));
   }
 
-  /** Ajoute les cartes inconnues ; une carte dont le numéro existe déjà est ignorée. */
+  /**
+   * Ajoute les cartes inconnues ; une carte dont le numéro existe déjà prend le nom, le format, la couleur et l'icône
+   * importés (une sauvegarde retouchée corrige donc les cartes en place), sans toucher à son historique d'usage.
+   */
   async importMany(inputs: CardInput[]): Promise<ImportResult> {
-    const known = new Set(this.state().map((card) => card.value));
+    const byValue = new Map(this.state().map((card) => [card.value, card]));
     const fresh: Card[] = [];
+    let updated = 0;
     for (const input of inputs) {
-      if (known.has(input.value)) continue;
-      known.add(input.value);
-      fresh.push(createCard(input));
+      const known = byValue.get(input.value);
+      if (!known) {
+        const card = createCard(input);
+        byValue.set(card.value, card);
+        fresh.push(card);
+      } else if (differs(known, input)) {
+        byValue.set(known.value, { ...known, ...input });
+        updated++;
+      }
     }
-    if (fresh.length) await this.save([...this.state(), ...fresh]);
-    return { added: fresh.length, skipped: inputs.length - fresh.length };
+    if (fresh.length || updated) {
+      const merged = this.state().map((card) => byValue.get(card.value) ?? card);
+      await this.save([...merged, ...fresh]);
+    }
+    return { added: fresh.length, updated, skipped: inputs.length - fresh.length - updated };
   }
 
   private async save(cards: Card[]): Promise<void> {
@@ -82,4 +98,8 @@ export class CardStore {
     await this.importMany(inputs);
     await Promise.all(legacyKeys.map((key) => Preferences.remove({ key })));
   }
+}
+
+function differs(card: Card, input: CardInput): boolean {
+  return card.name !== input.name || card.format !== input.format || card.color.toLowerCase() !== input.color.toLowerCase() || (card.icon ?? '') !== (input.icon ?? '');
 }

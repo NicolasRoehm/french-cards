@@ -53,6 +53,16 @@ export class TransferPage {
     }
   }
 
+  /** Toute la sauvegarde en texte : à coller dans un message, un mail ou une conversation. */
+  protected async copyBackup(): Promise<void> {
+    try {
+      await Clipboard.write({ string: toBackupJson(this.store.cards()) });
+      this.toast.show(`${this.store.cards().length} cartes copiées`, 'success');
+    } catch (error) {
+      this.toast.error(error);
+    }
+  }
+
   protected async pasteClipboard(): Promise<void> {
     try {
       const { value } = await Clipboard.read();

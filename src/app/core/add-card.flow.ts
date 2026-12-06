@@ -30,9 +30,15 @@ export class AddCardFlow {
   }
 
   async importText(text: string): Promise<void> {
-    const { added, skipped } = await this.store.importMany(await parseCards(text));
-    const ignored = skipped ? ` (${skipped} déjà présente${skipped > 1 ? 's' : ''})` : '';
-    this.toast.show(`${added} carte${added > 1 ? 's' : ''} importée${added > 1 ? 's' : ''}${ignored}`, 'success');
+    const { added, updated, skipped } = await this.store.importMany(await parseCards(text));
+    const parts = [plural(added, 'importée'), ...(updated ? [plural(updated, 'mise', 'mises') + ' à jour'] : [])];
+    const ignored = skipped ? ` (${skipped} déjà à jour)` : '';
+    this.toast.show(`${parts.join(', ')}${ignored}`, 'success');
     await this.router.navigate(['/']);
   }
+}
+
+/** « 1 carte importée », « 3 cartes importées » ; le participe est accordé par `pluralForm`. */
+function plural(count: number, participle: string, pluralForm = `${participle}s`): string {
+  return `${count} carte${count > 1 ? 's' : ''} ${count > 1 ? pluralForm : participle}`;
 }

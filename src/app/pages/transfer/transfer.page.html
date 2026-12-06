@@ -41,11 +41,17 @@
             <i class="ph-fill ph-file-arrow-down fg-primary" aria-hidden="true"></i>
             Ou envoie un fichier de sauvegarde
           </h2>
-          <p class="fg-3 fs-small">Quick Share, mail, Drive… Pratique aussi pour garder une sauvegarde.</p>
-          <button type="button" class="btn-glass theme-neutral" (click)="shareFile()">
-            <i class="ph-fill ph-share-network" aria-hidden="true"></i>
-            Partager le fichier de sauvegarde
-          </button>
+          <p class="fg-3 fs-small">Quick Share, mail, Drive… ou copie le texte pour le coller dans un message. Pratique aussi pour garder une sauvegarde.</p>
+          <div class="d-flex flex-column gap-tight">
+            <button type="button" class="btn-glass theme-neutral" (click)="shareFile()">
+              <i class="ph-fill ph-share-network" aria-hidden="true"></i>
+              Partager le fichier de sauvegarde
+            </button>
+            <button type="button" class="btn-glass theme-neutral" (click)="copyBackup()">
+              <i class="ph-fill ph-copy" aria-hidden="true"></i>
+              Copier les cartes
+            </button>
+          </div>
         </div>
       </section>
     }
