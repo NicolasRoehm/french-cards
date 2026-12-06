@@ -7,7 +7,7 @@ import { CardStore } from '../../core/card-store';
 import { setSystemBars } from '../../core/system-bars';
 import { ToastService } from '../../core/toast.service';
 import { BarcodeComponent } from '../../ui/barcode/barcode.component';
-import { readableText } from '../../ui/color';
+import { readableText, satinShades } from '../../ui/color';
 
 /** Carte en plein écran, luminosité au maximum le temps du passage en caisse. */
 @Component({
@@ -26,6 +26,7 @@ export class CardViewPage implements OnInit, OnDestroy {
 
   protected readonly card = computed(() => this.store.get(this.id()));
   protected readonly ink = computed(() => readableText(this.card()?.color ?? '#12277f'));
+  protected readonly light = computed(() => satinShades(this.card()?.color ?? '#12277f').light);
 
   ngOnInit(): void {
     if (!this.card()) {

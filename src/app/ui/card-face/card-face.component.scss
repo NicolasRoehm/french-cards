@@ -1,58 +1,37 @@
-// Plastic card: sheen across the top, a large shop icon in ghost (bottom right, cropped by the edge),
-// inner hairline, shadow tinted by the card
+// Satin card: the colour lit softly from above (lighter at the top, never darker anywhere), a thin highlight on the
+// top edge, the shop icon in ghost tone on tone, a shadow tinted by the card. Shades come from color.ts
+// (`satinShades`, OKLab): --card-light, --card-tint, --card-shadow.
 @layer custom {
   :host {
     position: relative;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-end; // the name sits at the bottom; `lg` spreads name and code
     aspect-ratio: 1.586;
     padding: .75rem .875rem;
     border-radius: var(--radius-surface);
     overflow: hidden;
     isolation: isolate;
     container-type: inline-size;
-    background: var(--card); // fallback: a WebView without relative oklch colours keeps the flat card
-    // Lit like a glossy plastic card: a warm-shifted light pool top left, the card colour at full chroma across
-    // the middle, a deeper hue-shifted corner bottom right. Everything is derived from --card (oklch), so every
-    // colour gets the same richness instead of a grey-ish darkening.
-    background:
-      radial-gradient(120% 90% at 0% 0%, oklch(from var(--card) calc(l + .14) calc(c * 1.05) calc(h - 18) / .95), transparent 60%),
-      radial-gradient(90% 110% at 100% 100%, oklch(from var(--card) calc(l - .14) calc(c * 1.15) calc(h + 22)), transparent 70%),
-      var(--card);
+    background: linear-gradient(180deg, var(--card-light) 0%, var(--card) 70%);
     box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / .28),
-      inset 0 0 0 1px rgb(255 255 255 / .12),
+      inset 0 1px 0 rgb(255 255 255 / .35),
+      inset 0 0 0 1px rgb(255 255 255 / .1),
       0 1px 2px rgb(15 23 42 / .08),
-      0 14px 28px -16px oklch(from var(--card) calc(l - .2) c h); // color-ok: shadow tinted by the card
+      0 10px 20px -14px var(--card-shadow);
   }
 
-  // Specular streak across the card, like light on a laminated face
-  .app-card-face-shine {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(115deg, transparent 30%, rgb(255 255 255 / .14) 42%, transparent 58%);
-    pointer-events: none;
-  }
-
-  // Ghost icon: one library (Phosphor light), sized on the card height so every card gets the same weight
+  // Ghost icon: the card colour shifted by the same step on every card, so it reads the same on all of them
   .app-card-face-ghost {
     position: absolute;
-    right: -6%;
+    right: -4%;
     bottom: -14%;
     z-index: -1;
-    font-size: 50cqw; // typo-ok: sized on the card, not a text role
+    color: var(--card-tint);
+    font-size: 48cqw; // typo-ok: sized on the card, not a text role
     line-height: 1;
-    opacity: .14;
     transform: rotate(-12deg);
     pointer-events: none;
-  }
-
-  .app-card-face-format {
-    font-size: var(--font-size-heading);
-    line-height: 1;
-    opacity: .7;
   }
 
   .app-card-face-name {
@@ -67,6 +46,7 @@
 
   // Large face (form preview): name in the header, barcode strip below, ghost behind the header
   :host(.app-card-face-lg) {
+    justify-content: space-between;
     padding: var(--spacer-inset);
 
     .app-card-face-name {

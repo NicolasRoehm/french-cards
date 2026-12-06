@@ -2,7 +2,7 @@
 
 <form class="d-flex flex-column gap-block px-related pt-block app-card-form" (submit)="save($event)">
   <div class="app-card-form-preview">
-    <app-card-face size="lg" [name]="name()" [color]="cardColor()" [format]="codeFormat()" [icon]="icon()">
+    <app-card-face size="lg" [name]="name()" [color]="cardColor()" [icon]="icon()">
       @if (number()) {
         <div class="app-card-form-code">
           <app-barcode [value]="number()" [format]="codeFormat()" [showText]="false" [stretch]="true" />

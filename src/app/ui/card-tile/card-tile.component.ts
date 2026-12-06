@@ -10,7 +10,7 @@ import { CardFaceComponent } from '../card-face/card-face.component';
   imports: [RouterLink, CardFaceComponent],
   template: `
     <a class="app-card-tile" [routerLink]="['/card', card().id]" [attr.aria-label]="card().name">
-      <app-card-face [name]="card().name" [color]="card().color" [format]="card().format" [icon]="card().icon" />
+      <app-card-face [name]="card().name" [color]="card().color" [icon]="card().icon" />
     </a>
   `,
   styleUrl: './card-tile.component.scss',

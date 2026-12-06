@@ -52,7 +52,7 @@ Never: a size or radius tuned at the call site, a hand-styled `<button>`, an inl
 |---|---|
 | Action | See *Buttons* above |
 | Brand | `app-logo` (the three stripes of the French Stack flag, no medal behind) + `app-wordmark` (drawn word mark: « French » from frenchstack.fr, « Cards » in the same drawing; `docs/brand/wordmark.svg`). Never typed in a font |
-| A loyalty card | `app-card-face` (grid `sm`, form preview `lg`), never redrawn elsewhere: name, code type, shop icon in ghost. No initial, no card number. Lit in oklch from the card colour (light pool top left, deeper hue-shifted corner, specular streak): every colour stays saturated |
+| A loyalty card | `app-card-face` (grid `sm`, form preview `lg`), never redrawn elsewhere: name and shop icon. No initial, no card number, no code-type icon. Satin finish (`satinShades` in `color.ts`, OKLab): lit softly from above, never darkened, thin highlight on the top edge, ghost icon tone on tone at the same step on every card |
 | Shop icon of a card | Phosphor fill, from the closed catalogue `src/app/core/card-icons.ts` (guessed from the name, or picked in the form); never an icon from elsewhere |
 | Add / edit | `ph-plus` / `ph-plus-circle` to add, `ph-pencil-simple` only to edit an existing card |
 | Counter next to a title | `badge badge-subtle theme-primary` |

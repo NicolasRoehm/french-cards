@@ -1,5 +1,5 @@
 @if (card(); as card) {
-  <div class="app-card-view d-flex flex-column px-related" [style.--card]="card.color" [style.color]="ink()">
+  <div class="app-card-view d-flex flex-column px-related" [style.--card]="card.color" [style.--card-light]="light()" [style.color]="ink()">
     <header class="d-flex align-items-center gap-tight">
       <a class="btn-glass btn-icon app-btn-on-color" routerLink="/" aria-label="Retour">
         <i class="ph-fill ph-caret-left" aria-hidden="true"></i>
@@ -13,10 +13,6 @@
     <section class="app-card-view-code">
       <app-barcode [value]="card.value" [format]="card.format" />
     </section>
-
-    <p class="app-card-view-tip text-center">
-      <i class="ph-fill ph-sun me-tight" aria-hidden="true"></i>Luminosité au maximum, présente cet écran en caisse.
-    </p>
 
     <button type="button" class="btn-glass app-btn-on-color align-self-center" (click)="remove()">
       <i class="ph-fill ph-trash" aria-hidden="true"></i>
