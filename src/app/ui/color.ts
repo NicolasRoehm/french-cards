@@ -48,12 +48,12 @@ export function hsvToHex({ h, s, v }: Hsv): string {
 }
 
 // OKLab : une variation de luminosité perçue identique quelle que soit la teinte (le vert ne bouge pas plus que le bleu).
-type Lab = [number, number, number];
+export type Lab = [number, number, number];
 
 const toLinear = (c: number) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
 const toGamma = (c: number) => 255 * Math.min(1, Math.max(0, c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055));
 
-function hexToLab(hex: string): Lab | null {
+export function hexToLab(hex: string): Lab | null {
   const match = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
   if (!match) return null;
   const [r, g, b] = match.slice(1).map((part) => toLinear(parseInt(part, 16) / 255));
@@ -67,7 +67,7 @@ function hexToLab(hex: string): Lab | null {
   ];
 }
 
-function labToHex([L, a, b]: Lab): string {
+export function labToHex([L, a, b]: Lab): string {
   const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
   const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
   const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;

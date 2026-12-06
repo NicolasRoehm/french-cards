@@ -5,7 +5,7 @@ import Menu from 'bootstrap/js/dist/menu.js';
 import { AddCardFlow } from '../../core/add-card.flow';
 
 /**
- * Menu « … » de la barre du haut : toutes les actions de l'accueil (scanner, saisir, transférer), rangées
+ * Menu « … » de la barre du haut : toutes les actions de l'accueil (scanner, saisir, harmoniser, transférer), rangées
  * pour que l'écran reste aux cartes. Menu officiel Bootstrap 6 (JS `menu`), ancré à droite sous le bouton.
  */
 @Component({
@@ -26,6 +26,10 @@ import { AddCardFlow } from '../../core/add-card.flow';
         Ajouter à la main
       </a>
       <hr class="menu-divider" />
+      <a class="menu-item" role="menuitem" routerLink="/harmonize">
+        <i class="ph-fill ph-palette menu-item-icon" aria-hidden="true"></i>
+        Harmoniser mes cartes
+      </a>
       <a class="menu-item" role="menuitem" routerLink="/transfer">
         <i class="ph-fill ph-arrows-left-right menu-item-icon" aria-hidden="true"></i>
         Transférer mes cartes

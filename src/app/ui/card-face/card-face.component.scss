@@ -34,6 +34,20 @@
     pointer-events: none;
   }
 
+  // Brand logo and initials: drawn wider than the icon glyph, the same tilt and tint
+  .app-card-face-mark {
+    right: -8%;
+    bottom: -22%;
+    width: 62%;
+  }
+
+  .app-card-face-initials {
+    right: -2%;
+    bottom: -12%;
+    font: 800 34cqw / 1 var(--font-display); // typo-ok: sized on the card, not a text role
+    letter-spacing: -.04em;
+  }
+
   .app-card-face-name {
     display: -webkit-box;
     overflow: hidden;
@@ -49,7 +63,21 @@
     justify-content: space-between;
     padding: var(--spacer-inset);
 
-    .app-card-face-name {
+    // Brand logo and initials: drawn wider than the icon glyph, the same tilt and tint
+  .app-card-face-mark {
+    right: -8%;
+    bottom: -22%;
+    width: 62%;
+  }
+
+  .app-card-face-initials {
+    right: -2%;
+    bottom: -12%;
+    font: 800 34cqw / 1 var(--font-display); // typo-ok: sized on the card, not a text role
+    letter-spacing: -.04em;
+  }
+
+  .app-card-face-name {
       font-size: var(--font-size-heading);
       -webkit-line-clamp: 1;
     }
@@ -60,6 +88,16 @@
       bottom: auto;
       color: var(--card-tint-top);
       font-size: 40cqw;
+    }
+
+    .app-card-face-mark {
+      top: -18%;
+      width: 52%;
+    }
+
+    .app-card-face-initials {
+      top: -6%;
+      font-size: 28cqw;
     }
   }
 

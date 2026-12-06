@@ -53,14 +53,16 @@ Never: a size or radius tuned at the call site, a hand-styled `<button>`, an inl
 | Action | See *Buttons* above |
 | Brand | `app-logo` (the three stripes of the French Stack flag, no medal behind) + `app-wordmark` (drawn word mark: « French » from frenchstack.fr, « Cards » in the same drawing; `docs/brand/wordmark.svg`). Never typed in a font |
 | A loyalty card | `app-card-face` (grid `sm`, form preview `lg`), never redrawn elsewhere: name and shop icon. No initial, no card number, no code-type icon. Satin finish (`satinShades` in `color.ts`, OKLab): lit softly from above, never darkened, thin highlight on the top edge, ghost icon tone on tone at the same step on every card |
+| Ghost mark of a card | Known brand (`src/app/core/brands.ts`): its logo (`app-brand-mark`, Simple Icons path), else its initials; otherwise the shop icon. A shop icon picked by hand wins over the logo |
 | Shop icon of a card | Phosphor fill, from the closed catalogue `src/app/core/card-icons.ts` (guessed from the name, or picked in the form); never an icon from elsewhere |
+| Colour of a brand card | Official primary, else a shade of it, else an official secondary (`src/app/core/brand-colors.ts`, OKLab distance). Suggested in the form (sparkle swatch), recomputed on demand in *Harmoniser mes cartes* |
 | Add / edit | `ph-plus` / `ph-plus-circle` to add, `ph-pencil-simple` only to edit an existing card |
 | Number of cards | In the search placeholder (« Rechercher parmi 8 cartes »): no title row on the home, the grid starts under the bar |
 | Panel of steps | `card` + `card-body`, title with a `fg-primary` icon |
 | Tabs | `nav nav-pills nav-fill` |
 | Field | `form-label` + `form-control`; with an icon: `form-control form-adorn` + `form-ghost` |
 | Feedback | `toast show`, icon `ph-check-circle` / `ph-warning-circle` / `ph-info` in `fg-success` / `fg-danger` / `fg-primary` |
-| Icon | Phosphor only, fill weight everywhere: `ph-fill ph-*`; the only drawn SVGs are the logo, the word mark and the barcodes |
+| Icon | Phosphor only, fill weight everywhere: `ph-fill ph-*`; the only drawn SVGs are the logo, the word mark, the brand marks and the barcodes |
 
 ## Checks
 

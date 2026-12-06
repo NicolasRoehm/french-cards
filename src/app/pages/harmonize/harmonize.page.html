@@ -1,0 +1,37 @@
+<app-top-bar title="Harmoniser mes cartes" [back]="true" />
+
+<main class="d-flex flex-column gap-related px-related pt-block app-harmonize">
+  <p class="fg-3 fs-small">
+    Chaque enseigne reconnue reprend sa couleur officielle, ou une nuance, ou une couleur de son logo quand deux cartes
+    se ressemblent trop. Les cartes que l’app ne connaît pas gardent leur couleur.
+  </p>
+
+  <nav class="nav nav-pills nav-fill" role="tablist">
+    <button type="button" role="tab" class="nav-link" [class.active]="showBefore()" [attr.aria-selected]="showBefore()" (click)="showBefore.set(true)">
+      Avant
+    </button>
+    <button type="button" role="tab" class="nav-link" [class.active]="!showBefore()" [attr.aria-selected]="!showBefore()" (click)="showBefore.set(false)">
+      Après
+    </button>
+  </nav>
+
+  <div class="app-harmonize-grid">
+    @for (item of preview(); track item.card.id) {
+      <figure class="d-flex flex-column gap-tight">
+        <app-card-face [name]="item.card.name" [color]="showBefore() ? item.card.color : item.color" [icon]="item.card.icon" />
+        <figcaption class="fg-3 fs-small text-truncate">{{ showBefore() ? '' : label(item.kind) }}</figcaption>
+      </figure>
+    }
+  </div>
+
+  @if (changed().length) {
+    <button type="button" class="btn-solid btn-lg theme-primary" [disabled]="saving()" (click)="apply()">
+      <i class="ph-fill ph-check" aria-hidden="true"></i>
+      Appliquer à {{ changed().length }} carte{{ changed().length > 1 ? 's' : '' }}
+    </button>
+  } @else {
+    <p class="fg-3 text-center">
+      {{ known() ? 'Tes cartes sont déjà harmonisées.' : 'Aucune enseigne reconnue parmi tes cartes.' }}
+    </p>
+  }
+</main>

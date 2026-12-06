@@ -18,8 +18,15 @@ Pas de compte, pas de serveur, pas de publicité : les cartes restent sur le té
   tronqué pris au vol), format détecté automatiquement. La couleur de la carte est devinée au passage.
 * **Couleur** : Palette, nuancier (roue + luminosité) ou *Depuis la carte* : couleur dominante en direct, ou
   touche sur l'image pour viser une zone précise.
-* **Icône** : Une icône de commerce en filigrane sur chaque carte (caddie, panier, vin, burger, pharmacie…),
-  devinée d'après le nom de l'enseigne ou choisie dans une liste.
+* **Enseignes connues** : Une quarantaine d'enseignes (Carrefour, Auchan, Lidl, Leroy Merlin, McDonald's…) sont
+  reconnues d'après le nom : leur logo en filigrane (Simple Icons) ou leurs initiales, et leurs couleurs officielles.
+* **Couleur suggérée** : Une carte d'enseigne prend sa couleur officielle, sauf si une autre carte est trop proche.
+  Alors une nuance de la couleur officielle, sinon une couleur du logo (une secondaire sombre peut être nuancée :
+  anthracite, chocolat…), pour reconnaître chaque carte d'un coup d'œil. Les secondaires restent rares (au-delà de
+  20 % des cartes, elles coûtent plus cher). *⋮ → Harmoniser mes cartes* recalcule toute la collection, avec un aperçu
+  avant / après, et n'applique qu'à la demande.
+* **Icône** : Pour les autres enseignes, une icône de commerce en filigrane (caddie, panier, vin, burger, pharmacie…),
+  devinée d'après le nom ou choisie dans une liste.
 * **Caisse** : Code-barres en grand, numéro lisible dessous. Luminosité de l'écran au maximum dès l'ouverture de l'app
   (accueil compris), rendue à Android dès qu'on la quitte.
 * **Formats** : Code 128, EAN-13, EAN-8, UPC, Code 39, ITF, QR code, Data Matrix, PDF417 et Aztec.

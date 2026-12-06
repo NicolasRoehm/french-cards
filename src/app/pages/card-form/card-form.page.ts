@@ -1,6 +1,8 @@
-import { ChangeDetectionStrategy, Component, OnInit, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { Router } from '@angular/router';
 
+import { balancedColor, officialColors } from '../../core/brand-colors';
+import { findBrand } from '../../core/brands';
 import { CardStore } from '../../core/card-store';
 import { FORMAT_OPTIONS, PALETTE, isMatrixFormat, normalizeFormat } from '../../core/card.model';
 import { CARD_ICONS, guessIcon } from '../../core/card-icons';
@@ -52,6 +54,45 @@ export class CardFormPage implements OnInit {
   protected readonly icon = computed(() => this.pickedIcon() || guessIcon(this.name()));
   protected readonly knownFormat = computed(() => this.formats.some((option) => option.value === this.codeFormat()));
 
+  /** Enseigne reconnue d'après le nom (catalogue core/brands.ts). */
+  protected readonly brand = computed(() => findBrand(this.name()));
+  /** Couleur suggérée : l'officielle, ou la plus proche qui se distingue des autres cartes (core/brand-colors.ts). */
+  protected readonly suggestion = computed(() => {
+    const brand = this.brand();
+    if (!brand) return undefined;
+    const others = this.store.cards().filter((card) => card.id !== this.id());
+    const secondary = others.filter((card) => {
+      const known = findBrand(card.name);
+      return !!known && known.primary !== card.color && officialColors(known).includes(card.color);
+    }).length;
+    return balancedColor(brand, others.map((card) => card.color), secondary / Math.max(1, others.length));
+  });
+  /** Pastilles de l'enseigne : la suggestion (si elle diffère), puis les couleurs officielles. */
+  protected readonly brandSwatches = computed(() => {
+    const brand = this.brand();
+    if (!brand) return [];
+    const official = officialColors(brand).map((color, index) => ({ color, label: index ? 'Secondaire officielle' : 'Officielle' }));
+    const suggestion = this.suggestion();
+    const suggested = suggestion && !official.some((swatch) => swatch.color === suggestion.color)
+      ? [{ color: suggestion.color, label: 'Suggérée' }] : [];
+    return [...suggested, ...official];
+  });
+  /** Nouvelle carte : tant que la couleur n'a pas été touchée, elle suit la suggestion de l'enseigne tapée. */
+  private colorTouched = false;
+
+  constructor() {
+    effect(() => {
+      const suggestion = this.suggestion();
+      if (suggestion && !this.editing() && !untracked(() => this.colorTouched)) this.cardColor.set(suggestion.color);
+    });
+  }
+
+  /** Choix de couleur fait par l'utilisateur : la suggestion de l'enseigne ne la remplace plus. */
+  protected pickColor(color: string): void {
+    this.colorTouched = true;
+    this.cardColor.set(color);
+  }
+
   ngOnInit(): void {
     const id = this.id();
     if (id) {
@@ -70,6 +111,7 @@ export class CardFormPage implements OnInit {
     this.number.set(this.value() ?? '');
     this.codeFormat.set(normalizeFormat(this.format()));
     const scanned = /^#[\da-f]{6}$/i.test(this.color() ?? '') ? this.color() : undefined;
+    // Couleur lue à la caméra : utile tant qu'aucune enseigne n'est reconnue, la suggestion la remplace ensuite.
     this.cardColor.set(scanned ?? PALETTE[this.store.cards().length % PALETTE.length]);
   }
 
@@ -89,7 +131,7 @@ export class CardFormPage implements OnInit {
   protected async captureColor(): Promise<void> {
     try {
       const color = await this.scanner.pickColor();
-      if (color) this.cardColor.set(color);
+      if (color) this.pickColor(color);
     } catch (error) {
       this.toast.error(error);
     }

@@ -87,7 +87,7 @@ export const CARD_ICONS: CardIcon[] = [
 const KNOWN = new Set(CARD_ICONS.map((icon) => icon.id));
 
 /** Minuscules, sans accents, ponctuation → espaces, bordé d'espaces pour comparer des mots entiers. */
-function words(text: string): string {
+export function words(text: string): string {
   const plain = text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   return ` ${plain} `;
 }

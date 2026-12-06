@@ -1,0 +1,20 @@
+@layer custom {
+  .app-harmonize {
+    padding-bottom: calc(var(--safe-bottom) + var(--spacer-block));
+  }
+
+  // Same grid as the home, so before / after reads like the real screen
+  .app-harmonize-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+    gap: var(--spacer-tight) .75rem;
+
+    figure {
+      margin: 0;
+    }
+
+    figcaption {
+      min-height: 1.25rem;
+    }
+  }
+}
