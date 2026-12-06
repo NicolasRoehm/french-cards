@@ -2,11 +2,11 @@
   <div class="app-card-view d-flex flex-column px-related" [style.--card]="card.color" [style.color]="ink()">
     <header class="d-flex align-items-center gap-tight">
       <a class="btn-glass btn-icon app-btn-on-color" routerLink="/" aria-label="Retour">
-        <i class="ph ph-caret-left" aria-hidden="true"></i>
+        <i class="ph-fill ph-caret-left" aria-hidden="true"></i>
       </a>
       <h1 class="app-card-view-title flex-grow-1 text-center">{{ card.name }}</h1>
       <a class="btn-glass btn-icon app-btn-on-color" [routerLink]="['/card', card.id, 'edit']" aria-label="Modifier">
-        <i class="ph ph-pencil-simple" aria-hidden="true"></i>
+        <i class="ph-fill ph-pencil-simple" aria-hidden="true"></i>
       </a>
     </header>
 
@@ -15,11 +15,11 @@
     </section>
 
     <p class="app-card-view-tip text-center">
-      <i class="ph ph-sun me-tight" aria-hidden="true"></i>Luminosité au maximum, présente cet écran en caisse.
+      <i class="ph-fill ph-sun me-tight" aria-hidden="true"></i>Luminosité au maximum, présente cet écran en caisse.
     </p>
 
     <button type="button" class="btn-glass app-btn-on-color align-self-center" (click)="remove()">
-      <i class="ph ph-trash" aria-hidden="true"></i>
+      <i class="ph-fill ph-trash" aria-hidden="true"></i>
       Supprimer la carte
     </button>
   </div>

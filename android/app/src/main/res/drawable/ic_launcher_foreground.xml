@@ -5,7 +5,6 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
   <!-- Drapeau hexagonal French Stack + code-barres (docs/brand/icon.svg) -->
-  <path android:pathData="M39.52,38.64L39.52,55.36L54.00,63.72L68.48,55.36L68.48,38.64L54.00,30.28Z" android:fillColor="#38BDF8" android:fillAlpha="0.3"/>
   <path android:pathData="M54.00,47.00L54.00,30.28L68.48,38.64L68.48,55.36Z" android:fillColor="#38BDF8" android:fillAlpha="0.5"/>
   <path android:pathData="M46.76,51.18L46.76,34.46L61.24,42.82L61.24,59.54Z" android:fillColor="#38BDF8" android:fillAlpha="0.75"/>
   <path android:pathData="M54.00,47.00L54.00,63.72L39.52,55.36L39.52,38.64Z" android:fillColor="#38BDF8" android:fillAlpha="1"/>

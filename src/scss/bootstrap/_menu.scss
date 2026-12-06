@@ -1,0 +1,42 @@
+@use '../config/variables' as *;
+
+// Actions menu of the home top bar (`menu`, Bootstrap JS `data-bs-toggle="menu"`): white sheet, hairline,
+// body-size items with room for a thumb, filled icon in the brand blue
+@use '../../../node_modules/bootstrap/scss/menu' with (
+  $menu-tokens: (
+    --menu-min-width: 15rem,
+    --menu-padding-x: .375rem,
+    --menu-padding-y: .375rem,
+    --menu-gap: .125rem,
+    --menu-font-size: var(--font-size-body),
+    --menu-color: $ink,
+    --menu-bg: $surface,
+    --menu-border-color: $line-color,
+    --menu-border-radius: var(--radius-surface),
+    --menu-box-shadow: (0 1px 2px rgba($ink, .06), 0 18px 40px -12px rgba($ink, .28)),
+    --menu-divider-bg: $line-color,
+    --menu-divider-margin-y: .25rem,
+    --menu-item-color: $ink,
+    --menu-item-hover-color: $ink,
+    --menu-item-hover-bg: $veil,
+    --menu-item-active-color: $ink,
+    --menu-item-active-bg: $veil-strong,
+    --menu-item-gap: .75rem,
+    --menu-item-padding-x: .875rem,
+    --menu-item-padding-y: .75rem,
+    --menu-item-border-radius: var(--radius-element),
+    --menu-item-font-weight: $font-weight-control,
+    --menu-icon-size: 1.25rem,
+    --menu-transition-duration: var(--hover-duration),
+  )
+);
+
+@layer components {
+  // Filled icon in the brand blue, centred on the label (no token for its colour)
+  .menu-item-icon {
+    align-self: center;
+    margin-top: 0;
+    color: var(--text-accent);
+    font-size: var(--menu-icon-size);
+  }
+}

@@ -12,7 +12,7 @@
         }
       } @else {
         <div class="app-card-form-code app-card-form-code-empty d-flex align-items-center justify-content-center gap-tight">
-          <i class="ph ph-barcode" aria-hidden="true"></i>
+          <i class="ph-fill ph-barcode" aria-hidden="true"></i>
           Le code-barres s’affichera ici
         </div>
       }
@@ -32,7 +32,7 @@
         <input class="form-control" type="text" inputmode="text" placeholder="Le numéro sous le code-barres" autocomplete="off" required
           [value]="number()" (input)="number.set(text($event))" />
         <button type="button" class="btn-glass theme-neutral flex-shrink-0" (click)="rescan()">
-          <i class="ph ph-scan" aria-hidden="true"></i>
+          <i class="ph-fill ph-scan" aria-hidden="true"></i>
           Scanner
         </button>
       </span>
@@ -64,12 +64,12 @@
       </div>
       <div class="d-flex gap-tight">
         <button type="button" class="btn-glass theme-neutral flex-grow-1" (click)="captureColor()">
-          <i class="ph ph-eyedropper" aria-hidden="true"></i>
+          <i class="ph-fill ph-eyedropper" aria-hidden="true"></i>
           Depuis la carte
         </button>
         <button type="button" class="btn-glass theme-neutral flex-grow-1" [class.active]="wheelOpen()" [attr.aria-expanded]="wheelOpen()"
           (click)="wheelOpen.set(!wheelOpen())">
-          <i class="ph ph-palette" aria-hidden="true"></i>
+          <i class="ph-fill ph-palette" aria-hidden="true"></i>
           Nuancier
         </button>
       </div>
@@ -81,11 +81,11 @@
     <fieldset class="d-flex flex-column gap-tight">
       <legend class="form-label">Icône</legend>
       <div class="d-flex align-items-center gap-tight">
-        <span class="app-card-form-icon-current" aria-hidden="true"><i class="ph" [class]="'ph-' + icon()"></i></span>
+        <span class="app-card-form-icon-current" aria-hidden="true"><i class="ph-fill" [class]="'ph-' + icon()"></i></span>
         <span class="flex-grow-1 fg-3 fs-small">{{ pickedIcon() ? 'Choisie' : 'Devinée d’après le nom' }}</span>
         <button type="button" class="btn-glass theme-neutral" [class.active]="iconsOpen()" [attr.aria-expanded]="iconsOpen()"
           (click)="iconsOpen.set(!iconsOpen())">
-          <i class="ph ph-squares-four" aria-hidden="true"></i>
+          <i class="ph-fill ph-squares-four" aria-hidden="true"></i>
           Changer
         </button>
       </div>
@@ -95,7 +95,7 @@
             <button type="button" class="btn-glass btn-icon theme-neutral" [class.active]="option.id === icon()"
               [attr.aria-pressed]="option.id === icon()" [attr.aria-label]="option.label" [attr.title]="option.label"
               (click)="pickIcon(option.id)">
-              <i class="ph" [class]="'ph-' + option.id" aria-hidden="true"></i>
+              <i class="ph-fill" [class]="'ph-' + option.id" aria-hidden="true"></i>
             </button>
           }
         </div>
@@ -107,7 +107,7 @@
   </div>
 
   <button type="submit" class="btn-solid btn-lg theme-primary app-btn-glow" [disabled]="!canSave()">
-    <i class="ph" [class.ph-check]="editing()" [class.ph-plus]="!editing()" aria-hidden="true"></i>
+    <i class="ph-fill" [class.ph-check]="editing()" [class.ph-plus]="!editing()" aria-hidden="true"></i>
     {{ editing() ? 'Enregistrer' : 'Ajouter la carte' }}
   </button>
 </form>

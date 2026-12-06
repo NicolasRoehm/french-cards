@@ -1,8 +1,5 @@
 <app-top-bar>
-  <a class="btn-glass theme-neutral" routerLink="/transfer" aria-label="Transférer mes cartes">
-    <i class="ph ph-arrows-left-right" aria-hidden="true"></i>
-    Transférer
-  </a>
+  <app-actions-menu />
 </app-top-bar>
 
 <main class="d-flex flex-column gap-block px-related pt-block app-home">
@@ -14,7 +11,7 @@
 
     @if (store.cards().length > 5) {
       <label class="form-control form-adorn">
-        <span class="form-adorn-icon"><i class="ph ph-magnifying-glass" aria-hidden="true"></i></span>
+        <span class="form-adorn-icon"><i class="ph-fill ph-magnifying-glass" aria-hidden="true"></i></span>
         <input class="form-ghost" type="search" placeholder="Rechercher une carte" aria-label="Rechercher une carte"
           [value]="query()" (input)="query.set($any($event.target).value)" />
       </label>
@@ -34,17 +31,11 @@
       </div>
       <h2 class="app-home-empty-title">Aucune carte pour l’instant</h2>
       <p class="fg-3">Scanne le code-barres d’une carte de fidélité pour l’ajouter.</p>
-      <p class="fg-3">Tu changes de téléphone ? <a class="fw-semibold" routerLink="/transfer">Récupère tes cartes</a> en 10 secondes.</p>
+      <button type="button" class="btn-solid btn-lg theme-primary app-btn-glow" (click)="flow.scan()">
+        <i class="ph-fill ph-scan" aria-hidden="true"></i>
+        Scanner une carte
+      </button>
+      <p class="fg-3">Tu changes de téléphone ? <a class="fw-medium" routerLink="/transfer">Récupère tes cartes</a> en 10 secondes.</p>
     </section>
   }
 </main>
-
-<div class="app-home-actions d-flex justify-content-end align-items-center gap-tight">
-  <a class="btn-glass btn-lg btn-icon theme-neutral" routerLink="/card/new" aria-label="Saisir une carte à la main">
-    <i class="ph ph-pencil-simple" aria-hidden="true"></i>
-  </a>
-  <button type="button" class="btn-solid btn-lg theme-primary app-btn-glow" (click)="flow.scan()">
-    <i class="ph ph-scan" aria-hidden="true"></i>
-    Scanner une carte
-  </button>
-</div>

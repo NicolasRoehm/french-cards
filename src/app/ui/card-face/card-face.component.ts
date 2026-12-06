@@ -19,14 +19,14 @@ import { readableText } from '../color';
   },
   template: `
     <span class="app-card-face-shine" aria-hidden="true"></span>
-    <i class="ph-light app-card-face-ghost" [class]="'ph-' + glyph()" aria-hidden="true"></i>
+    <i class="ph-fill app-card-face-ghost" [class]="'ph-' + glyph()" aria-hidden="true"></i>
     <div class="d-flex align-items-start gap-tight">
       @if (size() === 'lg') {
         <strong class="app-card-face-name flex-grow-1">{{ name() || 'Nom de l’enseigne' }}</strong>
       } @else {
         <span class="flex-grow-1"></span>
       }
-      <i class="ph app-card-face-format" [class.ph-qr-code]="matrix()" [class.ph-barcode]="!matrix()" aria-hidden="true"></i>
+      <i class="ph-fill app-card-face-format" [class.ph-qr-code]="matrix()" [class.ph-barcode]="!matrix()" aria-hidden="true"></i>
     </div>
     @if (size() === 'lg') {
       <div class="app-card-face-slot"><ng-content /></div>

@@ -3,13 +3,14 @@ import { RouterLink } from '@angular/router';
 
 import { AddCardFlow } from '../../core/add-card.flow';
 import { CardStore } from '../../core/card-store';
+import { ActionsMenuComponent } from '../../ui/actions-menu/actions-menu.component';
 import { CardTileComponent } from '../../ui/card-tile/card-tile.component';
 import { LogoComponent } from '../../ui/logo/logo.component';
 import { TopBarComponent } from '../../ui/top-bar/top-bar.component';
 
 @Component({
   selector: 'app-home-page',
-  imports: [RouterLink, CardTileComponent, LogoComponent, TopBarComponent],
+  imports: [RouterLink, ActionsMenuComponent, CardTileComponent, LogoComponent, TopBarComponent],
   templateUrl: './home.page.html',
   styleUrl: './home.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

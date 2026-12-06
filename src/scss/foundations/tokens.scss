@@ -6,6 +6,7 @@
 //   --text-heading / --text-body / --text-muted / --text-accent   text roles
 //   --surface, --veil, --line-color(-strong)                       materials
 //   --font-display, --font-mono                                     families beyond the body
+//   --font-weight-strong, --tracking-heading                        page title weight, large Satoshi tracking
 //   --hover-*, --move-*                                             the two motion sets
 
 :root {
@@ -27,6 +28,8 @@
   --brand-deep: #{$primary-deep};
 
   --font-display: #{$font-display};
+  --font-weight-strong: #{$font-weight-strong};
+  --tracking-heading:   #{$tracking-heading};
 
   --hover-duration: #{$hover-duration};
   --hover-transition:
@@ -65,6 +68,11 @@ body::before {
     radial-gradient(55% 30% at 0% 8%, rgba($pink, .06), transparent 70%),
     $body-bg;
   pointer-events: none;
+}
+
+// Satoshi is drawn loose for text sizes: headings are tightened, as on the site's titles
+:is(h1, h2, h3) {
+  letter-spacing: var(--tracking-heading);
 }
 
 button,

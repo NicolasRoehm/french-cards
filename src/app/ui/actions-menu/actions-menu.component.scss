@@ -1,0 +1,7 @@
+// The menu is placed by Bootstrap (Floating UI) against the toggle: the host only anchors it
+@layer custom {
+  :host {
+    position: relative;
+    display: inline-flex;
+  }
+}

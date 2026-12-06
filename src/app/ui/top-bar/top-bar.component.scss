@@ -17,13 +17,8 @@
     font-size: var(--font-size-heading);
   }
 
+  // French Stack navbar brand: the flag, then the word mark 5 px after it (as on the site)
   .app-top-bar-brand {
-    font-size: 1.375rem; // typo-ok: brand word mark
-    letter-spacing: -.02em;
-    white-space: nowrap;
-
-    span {
-      color: var(--text-accent);
-    }
+    gap: .3125rem; // spacing-ok: logo ↔ word mark of the site
   }
 }

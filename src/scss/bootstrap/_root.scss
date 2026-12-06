@@ -17,7 +17,7 @@
     --btn-input-padding-y: .625rem,
     --btn-input-padding-x: 1.25rem,
     --btn-input-gap: .5rem,
-    --btn-input-font-weight: 600,
+    --btn-input-font-weight: #{$font-weight-control},
     --btn-input-border-radius: var(--radius-element),
     --btn-input-lg-min-height: 3.5rem,
     --btn-input-lg-padding-x: 1.5rem,

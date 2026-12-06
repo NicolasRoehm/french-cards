@@ -6,7 +6,7 @@
 
   <header class="top">
     <button type="button" class="btn-glass btn-icon app-btn-on-color" aria-label="Fermer" (click)="cancel()">
-      <i class="ph ph-x" aria-hidden="true"></i>
+      <i class="ph-fill ph-x" aria-hidden="true"></i>
     </button>
     <p>
       @if (error()) {
@@ -36,12 +36,12 @@
       <span class="chip" [style.background]="color()" [style.color]="ink()">{{ color() ?? '…' }}</span>
       @if (frozen()) {
         <button type="button" class="btn-glass btn-lg app-btn-on-color" (click)="resume()">
-          <i class="ph ph-arrow-clockwise" aria-hidden="true"></i>
+          <i class="ph-fill ph-arrow-clockwise" aria-hidden="true"></i>
           Reprendre
         </button>
       }
       <button type="button" class="btn-solid btn-lg theme-primary app-btn-glow" [disabled]="!color()" (click)="useColor()">
-        <i class="ph ph-check" aria-hidden="true"></i>
+        <i class="ph-fill ph-check" aria-hidden="true"></i>
         Utiliser
       </button>
     </footer>

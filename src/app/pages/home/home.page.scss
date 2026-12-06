@@ -1,10 +1,11 @@
 @layer custom {
   .app-home {
-    padding-bottom: calc(var(--safe-bottom) + 7.5rem);
+    padding-bottom: calc(var(--safe-bottom) + var(--spacer-block));
   }
 
   .app-home-title {
     font-size: var(--font-size-title);
+    font-weight: var(--font-weight-strong);
   }
 
   .app-home-grid {
@@ -56,12 +57,5 @@
       box-shadow: inset 0 0 0 1px var(--line-color-strong), var(--box-shadow-lg);
       transform: rotate(4deg);
     }
-  }
-
-  .app-home-actions {
-    position: fixed;
-    right: var(--spacer-related);
-    bottom: calc(var(--safe-bottom) + var(--spacer-related));
-    left: var(--spacer-related);
   }
 }

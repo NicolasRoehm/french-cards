@@ -22,8 +22,8 @@ const TOAST_ICONS: Record<ToastKind, string> = {
     <div class="app-toasts d-flex flex-column gap-tight px-related" aria-live="polite">
       @for (item of toast.toasts(); track item.id) {
         <button type="button" class="toast show text-start" (click)="toast.dismiss(item.id)">
-          <span class="toast-body d-flex align-items-center gap-tight fw-semibold">
-            <i class="ph" [class]="icons[item.kind]" aria-hidden="true"></i>
+          <span class="toast-body d-flex align-items-center gap-tight fw-medium">
+            <i class="ph-fill" [class]="icons[item.kind]" aria-hidden="true"></i>
             {{ item.text }}
           </span>
         </button>

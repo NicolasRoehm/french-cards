@@ -4,7 +4,7 @@
 @use '../../../node_modules/bootstrap/scss/nav' with (
   $nav-tokens: (
     --nav-link-padding-y: .625rem,
-    --nav-link-font-weight: 600,
+    --nav-link-font-weight: $font-weight-control,
     --nav-link-color: $muted,
     --nav-link-hover-color: $ink,
     --nav-link-hover-bg: transparent,

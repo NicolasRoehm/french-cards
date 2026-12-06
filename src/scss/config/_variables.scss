@@ -35,6 +35,8 @@ $veil-strong:       rgba($ink, .08);
 
 // NOTE Typography ------------------------------------------------------------------------------
 // Satoshi = what the eye spots (headings, card names), Inter = what it reads, mono = card numbers only.
+// Weights as on French Stack: Satoshi medium for every heading (bold only for the page title), Inter regular to
+// read and medium for controls (buttons, labels, tabs). Large Satoshi is tightened a little.
 //
 //   role         size       use
 //   title        28 px      page title ("Mes cartes")
@@ -46,6 +48,11 @@ $veil-strong:       rgba($ink, .08);
 $font-display: 'Satoshi', system-ui, sans-serif;
 $font-body:    'Inter', system-ui, sans-serif;
 $font-mono:    ui-monospace, 'Roboto Mono', monospace;
+
+$font-weight-heading: 500; // Satoshi medium: every heading, card names
+$font-weight-strong:  700; // Satoshi bold: the page title only ("Mes cartes", card screen)
+$font-weight-control: 500; // Inter medium: buttons, labels, tabs, badges, menu items
+$tracking-heading:    -.02em; // Satoshi at title and heading sizes
 
 $type-scale: (
   small:      (font-size: .875rem,   line-height: 1.5),

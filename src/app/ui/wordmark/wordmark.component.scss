@@ -1,0 +1,12 @@
+// Word mark, in the heading ink like French Stack's in white: its height follows the logo next to it
+@layer custom {
+  :host {
+    display: inline-flex;
+    flex: none;
+  }
+
+  svg {
+    height: 1.0625rem; // typo-ok: drawn word mark, cap height of a 24 px title
+    fill: var(--text-heading);
+  }
+}

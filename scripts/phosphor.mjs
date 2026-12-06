@@ -7,9 +7,9 @@ import { join } from 'node:path';
 
 const root = new URL('..', import.meta.url).pathname;
 const pkg = '../../node_modules/@phosphor-icons/web/src'; // relative to src/generated/
+// One weight for the whole app: fill (docs/design-system/README.md, "Icon")
 const weights = [
-  { dir: 'regular', font: 'Phosphor' },
-  { dir: 'light', font: 'Phosphor-Light' },
+  { dir: 'fill', font: 'Phosphor-Fill' },
 ];
 
 const css = weights.map(({ dir, font }) => {

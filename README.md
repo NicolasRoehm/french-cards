@@ -26,8 +26,11 @@ Pas de compte, pas de serveur, pas de publicité : les cartes restent sur le té
 
 ## Changer de téléphone
 
-* **QR code** : Ancien téléphone, *Transférer → Envoyer* affiche un QR code qui contient toutes les cartes
-  (compressées). Nouveau téléphone, *Scanner une carte* ou *Transférer → Recevoir*, puis viser ce QR.
+Toutes les actions de l'accueil (scanner, ajouter à la main, transférer) sont dans le menu **⋮** en haut à droite :
+l'écran reste aux cartes.
+
+* **QR code** : Ancien téléphone, *⋮ → Transférer mes cartes → Envoyer* affiche un QR code qui contient toutes les cartes
+  (compressées). Nouveau téléphone, *⋮ → Scanner une carte* ou *⋮ → Transférer mes cartes → Recevoir*, puis viser ce QR.
 * **Fichier de sauvegarde** : *Transférer → Envoyer → Partager le fichier* (Quick Share, mail, Drive), puis
   *Recevoir → Choisir le fichier*.
 * **Ancienne app (v3)** : *Mode édition → Exporter les cartes → Copier*, s'envoyer le texte, puis
@@ -67,8 +70,9 @@ Sur macOS < 14, le binaire `sass-embedded` ne démarre pas : préfixer les build
 ## Identité visuelle
 
 Reprise de [French Stack](https://www.frenchstack.fr) en version claire, sur **Bootstrap 6** (API Sass) et
-**Phosphor Icons** (une seule bibliothèque d'icônes pour toute l'app). Bleu ciel `#38bdf8`, Satoshi pour les titres et Inter pour le texte (`public/fonts/`),
-drapeau hexagonal en logo. Couches, échelles et table « une information, une forme » :
+**Phosphor Icons** en graisse *fill* (une seule bibliothèque, une seule graisse). Bleu ciel `#38bdf8`, Satoshi pour les
+titres et Inter pour le texte (`public/fonts/`), avec les graisses du site. Drapeau hexagonal en logo et logo texte dessiné
+comme celui de French Stack (`docs/brand/wordmark.svg`). Couches, échelles et table « une information, une forme » :
 [docs/design-system/README.md](docs/design-system/README.md). Contrôle avant chaque commit : `npm run lint:ds`.
 L'icône source est `docs/brand/icon.svg`.
 

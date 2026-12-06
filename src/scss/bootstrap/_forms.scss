@@ -30,7 +30,7 @@
   .form-label {
     --label-margin-bottom: var(--spacer-tight);
     --label-font-size: var(--font-size-small);
-    --label-font-weight: 600;
+    --label-font-weight: #{$font-weight-control};
     --label-color: #{$muted};
   }
 

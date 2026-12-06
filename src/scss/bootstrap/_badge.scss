@@ -6,7 +6,7 @@
     --badge-padding-x: .625rem,
     --badge-padding-y: .25rem,
     --badge-font-size: var(--font-size-small),
-    --badge-font-weight: 600,
+    --badge-font-weight: $font-weight-control,
     --badge-border-radius: var(--radius-pill),
   ),
   $badge-variants: (

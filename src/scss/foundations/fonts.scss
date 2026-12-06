@@ -1,3 +1,5 @@
+// The two families of French Stack. Satoshi: official variable file (its licence forbids subsetting).
+// Inter: variable (weights 400 to 700, opsz 14), Latin subset in woff2 — real weights, never a synthesised bold.
 @font-face {
   font-family: 'Satoshi';
   src: url('/fonts/Satoshi-Variable.woff2') format('woff2');
@@ -7,7 +9,7 @@
 
 @font-face {
   font-family: 'Inter';
-  src: url('/fonts/inter.ttf') format('truetype');
-  font-weight: 100 900;
+  src: url('/fonts/inter.woff2') format('woff2');
+  font-weight: 400 700;
   font-display: swap;
 }

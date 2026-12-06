@@ -3,7 +3,7 @@
 @use '../../../node_modules/bootstrap/scss/content/reboot' with (
   $type-tokens: (
     --heading-font-family: #{$font-display},
-    --heading-font-weight: 700,
+    --heading-font-weight: #{$font-weight-heading},
     // No element owns its outer space: the parent spaces its children (`gap-*`)
     --heading-margin-bottom: 0,
     --paragraph-margin-bottom: 0,
