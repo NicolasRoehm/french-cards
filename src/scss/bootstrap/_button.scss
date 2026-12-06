@@ -2,7 +2,7 @@
 
 // One button language (docs/design-system/README.md, "Buttons"):
 // - every button is a capsule with a visible surface: what has a surface is tappable, nothing else is;
-// - two variants only: `btn-solid` (the main action, always with `app-btn-glow`) and `btn-glass` (every other action);
+// - two variants only: `btn-solid` (the main action, flat sky blue, white text) and `btn-glass` (every other action);
 // - `btn-icon` makes the same button square-round, `btn-lg` is for the main action and the buttons on its row.
 // The bare `btn-text`, `outline` and `subtle` variants are removed: they drew buttons without a surface.
 @use '../../../node_modules/bootstrap/scss/buttons/button' with (

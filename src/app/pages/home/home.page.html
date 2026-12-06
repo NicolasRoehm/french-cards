@@ -2,17 +2,12 @@
   <app-actions-menu />
 </app-top-bar>
 
-<main class="d-flex flex-column gap-block px-related pt-block app-home">
+<main class="d-flex flex-column gap-related px-related pt-related app-home">
   @if (store.cards().length) {
-    <header class="d-flex align-items-center gap-tight">
-      <h2 class="app-home-title">Mes cartes</h2>
-      <span class="badge badge-subtle theme-primary">{{ store.cards().length }}</span>
-    </header>
-
     @if (store.cards().length > 5) {
       <label class="form-control form-adorn">
         <span class="form-adorn-icon"><i class="ph-fill ph-magnifying-glass" aria-hidden="true"></i></span>
-        <input class="form-ghost" type="search" placeholder="Rechercher une carte" aria-label="Rechercher une carte"
+        <input class="form-ghost" type="search" [placeholder]="'Rechercher parmi ' + store.cards().length + ' cartes'" aria-label="Rechercher une carte"
           [value]="query()" (input)="query.set($any($event.target).value)" />
       </label>
     }
@@ -31,7 +26,7 @@
       </div>
       <h2 class="app-home-empty-title">Aucune carte pour l’instant</h2>
       <p class="fg-3">Scanne le code-barres d’une carte de fidélité pour l’ajouter.</p>
-      <button type="button" class="btn-solid btn-lg theme-primary app-btn-glow" (click)="flow.scan()">
+      <button type="button" class="btn-solid btn-lg theme-primary" (click)="flow.scan()">
         <i class="ph-fill ph-scan" aria-hidden="true"></i>
         Scanner une carte
       </button>

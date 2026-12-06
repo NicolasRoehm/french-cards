@@ -20,7 +20,7 @@ $body-bg: #f5f7fb; // page
 $surface: $white;  // panels, fields
 
 $primary:      #38bdf8; // French Stack sky blue
-$primary-deep: #2563eb; // end of the primary gradient: white text reads on it
+$primary-deep: #2563eb; // link hover, text selection
 $primary-text: #0284c7; // sky blue dark enough for text on white
 $success:      #10b981;
 $danger:       #f43f5e;
@@ -39,7 +39,7 @@ $veil-strong:       rgba($ink, .08);
 // read and medium for controls (buttons, labels, tabs). Large Satoshi is tightened a little.
 //
 //   role         size       use
-//   title        28 px      page title ("Mes cartes")
+//   title        28 px      page title (card screen)
 //   heading      20 px      top bar title, panel title
 //   subheading   17 px      card name on a tile
 //   body         16 px      every text, buttons, fields
@@ -50,7 +50,7 @@ $font-body:    'Inter', system-ui, sans-serif;
 $font-mono:    ui-monospace, 'Roboto Mono', monospace;
 
 $font-weight-heading: 500; // Satoshi medium: every heading, card names
-$font-weight-strong:  700; // Satoshi bold: the page title only ("Mes cartes", card screen)
+$font-weight-strong:  700; // Satoshi bold: the page title only (card screen)
 $font-weight-control: 500; // Inter medium: buttons, labels, tabs, badges, menu items
 $tracking-heading:    -.02em; // Satoshi at title and heading sizes
 

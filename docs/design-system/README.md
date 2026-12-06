@@ -9,7 +9,7 @@ French Stack identity (frenchstack.fr) in a light version, built on **Bootstrap 
 |---|---|---|---|
 | 0 | Foundations: scales, tokens, fonts, page glow | `src/scss/config/_variables.scss` (the only raw values), `src/scss/foundations/` | `--text-*`, `--surface`, `--line-color*`, `--hover-*`, utilities `gap-related`, `rounded-surface`, `fs-…` |
 | 1 | Bootstrap modules, one file each | `src/scss/bootstrap/_<module>.scss` | official names: `btn-solid`, `btn-glass`, `btn-icon`, `card`, `nav-pills`, `menu`, `badge`, `toast`, `form-control`, `theme-<name>` |
-| 2 | Extensions, next to the official class | `src/scss/extensions/<component>.scss` | `app-btn-glow`, `app-btn-on-color` |
+| 2 | Extensions, next to the official class | `src/scss/extensions/<component>.scss` | `app-btn-on-color` |
 | 3 | Components (Angular, own stylesheet in `@layer custom`) | `src/app/ui/<name>/` | `app-<name>-*` |
 | 4 | Pages | `src/app/pages/<name>/` | `app-<page>-*` |
 
@@ -35,7 +35,7 @@ and a border; no bare text button exists (`btn-text`, `outline` and `subtle` are
 
 | Role | Classes | Look |
 |---|---|---|
-| Main action (one per screen, only when the screen exists for it: empty home, form) | `btn-solid btn-lg theme-primary app-btn-glow` | sky blue → blue gradient, white text, glow |
+| Main action (one per screen, only when the screen exists for it: empty home, form) | `btn-solid btn-lg theme-primary` | flat sky blue (`#0284c7`), white text: no gradient, no glow |
 | Actions of the home (scan, add by hand, transfer) | `app-actions-menu`: `btn-glass btn-icon` toggle top right + Bootstrap `menu` | the screen stays for the cards: no floating button |
 | Any other action | `btn-glass theme-neutral` | white surface, hairline, light elevation |
 | Any action on a coloured surface (card screen, camera) | `btn-glass app-btn-on-color` | same capsule in the ink of the surface (translucent) |
@@ -55,7 +55,7 @@ Never: a size or radius tuned at the call site, a hand-styled `<button>`, an inl
 | A loyalty card | `app-card-face` (grid `sm`, form preview `lg`), never redrawn elsewhere: name and shop icon. No initial, no card number, no code-type icon. Satin finish (`satinShades` in `color.ts`, OKLab): lit softly from above, never darkened, thin highlight on the top edge, ghost icon tone on tone at the same step on every card |
 | Shop icon of a card | Phosphor fill, from the closed catalogue `src/app/core/card-icons.ts` (guessed from the name, or picked in the form); never an icon from elsewhere |
 | Add / edit | `ph-plus` / `ph-plus-circle` to add, `ph-pencil-simple` only to edit an existing card |
-| Counter next to a title | `badge badge-subtle theme-primary` |
+| Number of cards | In the search placeholder (« Rechercher parmi 8 cartes »): no title row on the home, the grid starts under the bar |
 | Panel of steps | `card` + `card-body`, title with a `fg-primary` icon |
 | Tabs | `nav nav-pills nav-fill` |
 | Field | `form-label` + `form-control`; with an icon: `form-control form-adorn` + `form-ghost` |

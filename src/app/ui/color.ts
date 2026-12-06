@@ -93,13 +93,15 @@ export function isLightColor(hex: string): boolean {
 /**
  * Teintes de la finition « satin » d'une carte, dérivées de sa couleur : la lumière du haut (toujours plus claire,
  * jamais plus sombre), l'icône ton sur ton (même écart sur toutes les cartes, vers le clair sur une carte foncée et
- * vers le sombre sur une carte claire) et l'ombre portée.
+ * vers le sombre sur une carte claire ; `tintTop` quand l'icône est posée dans la lumière du haut) et l'ombre portée.
  */
-export function satinShades(hex: string): { light: string; tint: string; shadow: string } {
+export function satinShades(hex: string): { light: string; tint: string; tintTop: string; shadow: string } {
   const toward = isLightColor(hex) ? -1 : 1;
   return {
     light: shiftLightness(hex, 0.07, 0.95),
     tint: shiftLightness(hex, toward * 0.07),
+    // Icon placed in the lit top of the card (large face): the same step, taken from the light instead of the colour
+    tintTop: shiftLightness(hex, 0.07 + toward * 0.08, 0.95),
     shadow: shiftLightness(hex, -0.25),
   };
 }

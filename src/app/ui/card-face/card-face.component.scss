@@ -1,6 +1,6 @@
 // Satin card: the colour lit softly from above (lighter at the top, never darker anywhere), a thin highlight on the
 // top edge, the shop icon in ghost tone on tone, a shadow tinted by the card. Shades come from color.ts
-// (`satinShades`, OKLab): --card-light, --card-tint, --card-shadow.
+// (`satinShades`, OKLab): --card-light, --card-tint (--card-tint-top in the lit top), --card-shadow.
 @layer custom {
   :host {
     position: relative;
@@ -54,9 +54,11 @@
       -webkit-line-clamp: 1;
     }
 
+    // The ghost sits in the lit top of the card: its tint is taken from the light, so it never melts into it
     .app-card-face-ghost {
       top: -10%;
       bottom: auto;
+      color: var(--card-tint-top);
       font-size: 40cqw;
     }
   }

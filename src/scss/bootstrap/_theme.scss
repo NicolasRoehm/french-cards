@@ -1,9 +1,12 @@
+@use 'sass:map';
 @use '../config/variables' as *;
 
 @use '../../../node_modules/bootstrap/scss/theme' with (
   $theme-colors: (
-    // White text on the sky blue, like the site's main action; `app-btn-glow` deepens it into blue for contrast
-    "primary":   theme-color($primary, $white, $primary-text),
+    // Flat main action: the sky blue dark enough for white text (no gradient, no glow); tints stay sky blue
+    "primary":   map.merge(theme-color($primary-text, $white, $primary-text), (
+      "bg-subtle": rgba($primary, .12), "bg-muted": rgba($primary, .2), "border-subtle": rgba($primary, .3),
+    )),
     "success":   theme-color($success),
     "danger":    theme-color($danger),
     "warning":   theme-color($warning),

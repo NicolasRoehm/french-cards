@@ -3,11 +3,6 @@
     padding-bottom: calc(var(--safe-bottom) + var(--spacer-block));
   }
 
-  .app-home-title {
-    font-size: var(--font-size-title);
-    font-weight: var(--font-weight-strong);
-  }
-
   .app-home-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));

@@ -106,7 +106,7 @@
     </fieldset>
   </div>
 
-  <button type="submit" class="btn-solid btn-lg theme-primary app-btn-glow" [disabled]="!canSave()">
+  <button type="submit" class="btn-solid btn-lg theme-primary" [disabled]="!canSave()">
     <i class="ph-fill" [class.ph-check]="editing()" [class.ph-plus]="!editing()" aria-hidden="true"></i>
     {{ editing() ? 'Enregistrer' : 'Ajouter la carte' }}
   </button>

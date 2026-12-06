@@ -16,6 +16,7 @@ import { readableText, satinShades } from '../color';
     '[style.--card]': 'color()',
     '[style.--card-light]': 'shades().light',
     '[style.--card-tint]': 'shades().tint',
+    '[style.--card-tint-top]': 'shades().tintTop',
     '[style.--card-shadow]': 'shades().shadow',
     '[style.color]': 'ink()',
   },

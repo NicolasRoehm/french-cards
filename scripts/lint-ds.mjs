@@ -3,7 +3,7 @@
 //  1. no raw colour outside src/scss/config (mark a deliberate one with `// color-ok`)
 //  2. no selector on a Bootstrap class outside src/scss/bootstrap and src/scss/extensions
 //  3. no hand-drawn <svg> icon in templates: Phosphor only (logo, word mark and barcode excepted)
-//  4. one button language: no bare `btn-text`, no `app-btn-pill`, no Bootstrap Icons (`bi-*`)
+//  4. one button language: no bare `btn-text`, no `app-btn-pill`, no `app-btn-glow`, no Bootstrap Icons (`bi-*`)
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
@@ -29,7 +29,7 @@ for (const file of files) {
   if (/\.(html|ts)$/.test(file) && !/(logo|wordmark|barcode)\.component\.ts$/.test(file)) {
     lines.forEach((line, i) => {
       if (/<svg[\s>]/.test(line)) errors.push(`${rel}:${i + 1} hand-drawn icon: use a Phosphor icon (<i class="ph ph-…">)`);
-      if (/\bbtn-text\b|\bapp-btn-pill\b/.test(line)) errors.push(`${rel}:${i + 1} removed button variant: btn-solid (main) or btn-glass (others)`);
+      if (/\bbtn-text\b|\bapp-btn-pill\b|\bapp-btn-glow\b/.test(line)) errors.push(`${rel}:${i + 1} removed button variant: btn-solid (main) or btn-glass (others)`);
       if (/\bbi-[a-z]/.test(line) || /class="bi\b/.test(line)) errors.push(`${rel}:${i + 1} Bootstrap Icons: use Phosphor (ph ph-…)`);
     });
   }
