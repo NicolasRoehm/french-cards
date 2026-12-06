@@ -47,11 +47,14 @@ export class HarmonizePage {
 
   protected async apply(): Promise<void> {
     this.saving.set(true);
-    for (const item of this.changed()) {
+    // Figé avant d'écrire : chaque mise à jour recalcule `changed()`, qui finit vide une fois tout appliqué.
+    const changes = this.changed();
+    for (const item of changes) {
       const { name, value, format, icon } = item.card;
       await this.store.update(item.card.id, { name, value, format, icon, color: item.color });
     }
-    this.toast.show(`${this.changed().length} carte${this.changed().length > 1 ? 's' : ''} harmonisée${this.changed().length > 1 ? 's' : ''}`, 'success');
+    const plural = changes.length > 1 ? 's' : '';
+    this.toast.show(`${changes.length} carte${plural} harmonisée${plural}`, 'success');
     await this.router.navigate(['/'], { replaceUrl: true });
   }
 }
