@@ -8,6 +8,7 @@ import {
 import { provideRouter, withComponentInputBinding, withHashLocation } from '@angular/router';
 
 import { routes } from './app.routes';
+import { keepScreenBright } from './core/brightness';
 import { CardStore } from './core/card-store';
 
 export const appConfig: ApplicationConfig = {
@@ -15,6 +16,9 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
     provideRouter(routes, withComponentInputBinding(), withHashLocation()),
-    provideAppInitializer(() => inject(CardStore).load()),
+    provideAppInitializer(() => {
+      keepScreenBright();
+      return inject(CardStore).load();
+    }),
   ],
 };

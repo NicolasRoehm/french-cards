@@ -1,7 +1,5 @@
 import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, computed, inject, input } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { Capacitor } from '@capacitor/core';
-import { ScreenBrightness } from '@capacitor-community/screen-brightness';
 
 import { CardStore } from '../../core/card-store';
 import { setSystemBars } from '../../core/system-bars';
@@ -9,7 +7,7 @@ import { ToastService } from '../../core/toast.service';
 import { BarcodeComponent } from '../../ui/barcode/barcode.component';
 import { readableText, satinShades } from '../../ui/color';
 
-/** Carte en plein écran, luminosité au maximum le temps du passage en caisse. */
+/** Carte en plein écran pour le passage en caisse (luminosité déjà au maximum dans toute l'app : core/brightness.ts). */
 @Component({
   selector: 'app-card-view-page',
   imports: [RouterLink, BarcodeComponent],
@@ -35,12 +33,10 @@ export class CardViewPage implements OnInit, OnDestroy {
     }
     setSystemBars(this.ink() === '#fff' ? 'dark' : 'light');
     void this.store.markUsed(this.id());
-    void this.setBrightness(1);
   }
 
   ngOnDestroy(): void {
     setSystemBars('light');
-    void this.setBrightness(-1);
   }
 
   protected async remove(): Promise<void> {
@@ -49,9 +45,5 @@ export class CardViewPage implements OnInit, OnDestroy {
     await this.store.remove(card.id);
     this.toast.show('Carte supprimée', 'success');
     await this.router.navigate(['/'], { replaceUrl: true });
-  }
-
-  private async setBrightness(brightness: number): Promise<void> {
-    if (Capacitor.isNativePlatform()) await ScreenBrightness.setBrightness({ brightness }).catch(() => undefined);
   }
 }

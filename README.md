@@ -20,7 +20,8 @@ Pas de compte, pas de serveur, pas de publicité : les cartes restent sur le té
   touche sur l'image pour viser une zone précise.
 * **Icône** : Une icône de commerce en filigrane sur chaque carte (caddie, panier, vin, burger, pharmacie…),
   devinée d'après le nom de l'enseigne ou choisie dans une liste.
-* **Caisse** : Code-barres en grand, numéro lisible dessous, luminosité de l'écran poussée au maximum.
+* **Caisse** : Code-barres en grand, numéro lisible dessous. Luminosité de l'écran au maximum dès l'ouverture de l'app
+  (accueil compris), rendue à Android dès qu'on la quitte.
 * **Formats** : Code 128, EAN-13, EAN-8, UPC, Code 39, ITF, QR code, Data Matrix, PDF417 et Aztec.
 * **Classement** : Les cartes utilisées récemment remontent en tête, une recherche filtre par nom.
 
